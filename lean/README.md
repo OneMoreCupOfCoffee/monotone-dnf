@@ -67,7 +67,7 @@ The script builds each source with warnings treated as errors, checks the printe
 
 ## Separate proof-term replay
 
-The [compressed export](proof.ndjson.xz) contains the dependency closure of the 26 printed statements. [Nanoda](https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25) checked 29,182 declarations, including library dependencies. To reproduce that check independently of an installed Lean environment, build the linked Nanoda revision with `cargo build --release` or supply a compatible executable.
+The [compressed export](proof.ndjson.xz) contains the dependency closure of the 74 printed statements. [Nanoda](https://github.com/ammkrn/nanoda_lib/tree/7aa17cf6d5aca6a298db935f5a317076db2d1e25) checked 29,182 declarations, including library dependencies. To reproduce that check independently of an installed Lean environment, build the linked Nanoda revision with `cargo build --release` or supply a compatible executable.
 
 ~~~sh
 python -B replay.py /path/to/nanoda_bin
