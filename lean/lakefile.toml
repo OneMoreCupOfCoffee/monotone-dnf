@@ -1,6 +1,6 @@
 name = "MonotoneDNF"
-version = "1.0.0"
-defaultTargets = ["Noise", "Packing", "Band"]
+version = "2.0.0"
+defaultTargets = ["Packing", "Noise", "Band", "Common", "Model", "Payload", "Charge", "Selectors", "Rows", "Design", "Expansion", "Groups", "ShieldTail", "Adaptive", "Paid", "Pivotal", "Early", "GuardExpansion", "Skipping", "Separation", "Family", "Cutoff"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,60 @@ name = "Packing"
 
 [[lean_lib]]
 name = "Band"
+
+[[lean_lib]]
+name = "Common"
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Payload"
+
+[[lean_lib]]
+name = "Charge"
+
+[[lean_lib]]
+name = "Selectors"
+
+[[lean_lib]]
+name = "Rows"
+
+[[lean_lib]]
+name = "Design"
+
+[[lean_lib]]
+name = "Expansion"
+
+[[lean_lib]]
+name = "Groups"
+
+[[lean_lib]]
+name = "ShieldTail"
+
+[[lean_lib]]
+name = "Adaptive"
+
+[[lean_lib]]
+name = "Paid"
+
+[[lean_lib]]
+name = "Pivotal"
+
+[[lean_lib]]
+name = "Early"
+
+[[lean_lib]]
+name = "GuardExpansion"
+
+[[lean_lib]]
+name = "Skipping"
+
+[[lean_lib]]
+name = "Separation"
+
+[[lean_lib]]
+name = "Family"
+
+[[lean_lib]]
+name = "Cutoff"

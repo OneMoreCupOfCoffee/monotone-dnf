@@ -9,7 +9,7 @@
 \setlength{\emergencystretch}{2em}
 \clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000\raggedbottom
 \makeatletter
-\def\ps@dossier{\def\@oddhead{\sffamily\footnotesize\color{ink}\textbf{BEAUCHAMP}\ \ / \ \ MONOTONE DNF\hfill PREPRINT\ \ \textbar\ \ 29 DEC 2026}%
+\def\ps@dossier{\def\@oddhead{\sffamily\footnotesize\color{ink}\textbf{BEAUCHAMP}\ \ / \ \ MONOTONE DNF\hfill PREPRINT V2\ \ \textbar\ \ 29 DEC 2026}%
 \def\@oddfoot{\sffamily\footnotesize\color{ink}Stochastic Boolean function evaluation\hfill \thepage}%
 \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
 \renewcommand\section{\@startsection{section}{1}{\z@}{-2.3ex plus -0.4ex minus -0.2ex}{0.7ex}{\normalfont\large\bfseries\color{ink}}}
@@ -22,29 +22,29 @@
 \newcommand{\gap}{\mathcal G}
 \begin{document}
 \heading{The adaptivity gap for monotone DNF by term count}
-{\large Nicholas Beauchamp}\hfill {\sffamily\small 29 December 2026}\par
+{\large Nicholas Beauchamp}\hfill {\sffamily\small Version 2, 29 December 2026}\par
 {\small\href{https://orcid.org/0009-0003-4940-3863}{ORCID 0009-0003-4940-3863}}\par\smallskip
 
-\textbf{Abstract.} We study exact evaluation of monotone DNF formulas on independent fair bits with unit test costs. A fixed order pays for every test up to the first decisive prefix. Let $d=\log_2 n$. Among formulas on at most $n$ variables with at most $M$ terms, where $M\ge n$, the maximum ratio of optimal fixed-order cost to optimal adaptive cost is of order $(n/d)\min\{1,(\ln d+\ln(M/n))/\sqrt d\}$. Thus a linear term budget gives a smaller gap than for general DNF. The full order $n/d$ is attained when $\ln(M/n)$ is at least a positive constant times $\sqrt d$. The linear-budget lower bound comes from the cost of certifying a negative answer.
+\textbf{Abstract.} We study exact evaluation of monotone DNF on independent fair bits with unit test costs. For $d=\log_2 n$ and $M\ge n$, the largest ratio of fixed-order to adaptive expected cost on at most $n$ variables and $M$ terms is of order $(n/d)\min\{1,(\ln d+\ln(M/n))/\sqrt d\}$. Here every test in the prefix is charged. Without a term cap, we determine the effect of choosing among $m$ orders and making $g$ extra tests. The worst ratio has order $\max\{1,n/(d+\log_2 m+g)\}$ even when irrelevant tests are free. A finite construction formalized in Lean gives the lower bounds for this second result.
 
-\section{The question and the answer}
-A monotone DNF is a disjunction of terms, each a conjunction of unnegated variables. Terms may overlap. We know the formula. Its variables are independent fair bits. Each test reveals one bit at unit cost. A strategy may stop when every completion gives the same answer. Write $A$ for the minimum expected cost of a decision tree and $B$ for that of a permutation. In the permutation model, even a test made irrelevant by earlier answers is charged if it precedes the stopping point. Randomization cannot improve either minimum, by averaging.
+\section{The question and the answers}
+An alternative succeeds when all its required bits are one. A monotone DNF is a disjunction of such alternatives, called terms. They may share bits. A test reveals one bit, independently fair, at unit cost. Both strategies know the formula and stop only when every completion gives the same answer. Write $A$ for the minimum expected cost of a decision tree and $B$ for that of a permutation. A permutation pays for every test up to its stopping point, including any made irrelevant along the way. Only tests are charged. Randomization cannot improve these optima, by averaging.
 
-Let $\gap(n,M)$ be the maximum of $B/A$ over nonconstant monotone DNFs on at most $n$ variables with at most $M$ terms. We count terms, irrespective of their widths. We can pad the variable set to $n$ and put unused variables last. Write $d=\log_2 n$ and use $\ln$ for natural logarithms.
+Hellerstein, Kletenik, Liu and Witter~\cite{hklw} obtain a gap of order $n/\log n$ using negations and a linear number of terms. They ask in Section~5 for a matching monotone lower bound. The answer depends on whether one keeps their term budget.
 
-\lab{Theorem.} Uniformly for integers $M\ge n$ and sufficiently large $n$, with absolute implicit constants,
+\lab{Theorem 1 (term count).} Let $\gap(n,M)$ be the maximum of $B/A$ over nonconstant monotone DNF on at most $n$ bits with at most $M$ terms. Write $d=\log_2 n$ and use $\ln$ for natural logarithms. Uniformly for integers $M\ge n$ and sufficiently large $n$,
 \[
   \gap(n,M)=\Theta\!\left(\frac n d\min\!\left\{1,\frac{\ln d+\ln(M/n)}{\sqrt d}\right\}\right).
 \]
+Thus $M=\Theta(n)$ gives order $n\ln d/d^{3/2}$. The full order $n/d$ is attained precisely when $\ln(M/n)=\Omega(\sqrt d)$. In particular $M=n^{1+\epsilon}$ suffices for any fixed $\epsilon>0$.
 
-Hellerstein, Kletenik, Liu and Witter~\cite{hklw} give an $\Omega(n/d)$ example with negations and a linear number of terms. They ask in Section~5 of their public manuscript for a matching monotone lower bound. For fair bits and unit costs, the answer depends on whether one retains the linear term budget.
-\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
-\item With $M=\Theta(n)$ the gap has order $n\ln d/d^{3/2}$. Our lower example uses $o(n)$ terms.
-\item The gap has order $n/d$ precisely when $\ln(M/n)=\Omega(\sqrt d)$. In particular, $M=n^{1+\epsilon}$ suffices for any fixed $\epsilon>0$.
-\end{itemize}
-\lab{Proof outline.} For the upper bound we perturb the unseen bits in two directions. A short accepting transcript on the lower input, or a rejecting one on the upper input, gives a certificate on the original input. The lower bounds use a small group of variables to select which terms can still be true. In Section~4 the active terms are usually false on the layers of interest, but a fixed order struggles to rule them all out. In Section~5 the answer is usually true on those layers, but a fixed order struggles to exhibit even one true term.
+\lab{Theorem 2 (choice of orders, informal).} Give the evaluator $m$ fixed orders and $g$ exceptions. Even if it can choose the best order and exceptions for each input and skip irrelevant tests, the worst ratio to $A$ has order
+\[
+  \max\!\left\{1,\frac{n}{\log_2 n+\log_2 m+g}\right\}.
+\]
+This comparison has no term cap. Section~6 specifies what a choice may certify. Sections~7--8 prove it independently of the term-count estimates. For one order this gives another proof of the requested lower bound, with the finite construction checked in Lean.
 
-We charge only for tests. The strategies can perform arbitrary computations on the formula and the answers obtained. Section~6 gives a finite example, comparisons and the scope of the checks.
+An implementable consequence follows in Section~9. If a procedure must commit to an order after $k$ adaptive tests, the worst ratio has order $\max\{1,n/(d+k)\}$. A constant-factor guarantee for arbitrary monotone DNF requires a linear allowance of adaptive tests.
 \newpage
 \section{From an adaptive tree to one permutation}
 Fix an optimal tree which never repeats a query. Put $r=\lfloor d/4\rfloor$. First listing all variables that can occur in its first $r$ tests uses at most $2^r$ positions. The probability the tree continues is at most $A/r$. Appending the rest in any order gives $B\le 2^r+nA/r$. Since $A\ge1$, this proves the universal upper bound $O(n/d)$ even without monotonicity.
@@ -150,13 +150,92 @@ Here we used $\binom LJ\le(eL/J)^J$ and took a union bound over all sets $Q$. Th
 \lab{Counting literals.} The lower examples have width $O(\log n)$, so charging for literal occurrences multiplies the required budget by at most $O(\log n)$. Its logarithm changes by only $O(\ln d)$. Conversely a bound on occurrences also bounds the number of nonempty terms. The threshold for order $n/d$ therefore remains $n\exp(\Theta(\sqrt{\ln n}))$.
 
 \newpage
+\section{How many fixed orders suffice?}
+Consider a team that prepares several test orders in advance. Even if it could pick the cheapest one for each case, how close could it come to a decision tree? A lower bound with such a choice applies to any actual rule for making it. We allow exceptions as well.
+
+\lab{Two costs.} Fix a menu of at most $m$ permutations before seeing the input. On each input one may choose a menu entry and a set $E$ of at most $g$ positions anywhere in the formula. Pay for $E$ first and scan the chosen order, omitting $E$.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item For $B_{m,g}$ pay for each position until the answer is determined.
+\item For $C_{m,g}$ also skip any bit irrelevant to the residual function. A bit is relevant if two completions differing only there give different answers.
+\end{itemize}
+The choice may use the whole input, but only tested values can certify an answer. For each cost we minimize the expectation of the per-input minimum, over menus. This is an optimistic benchmark. For $x_1\vee x_2$ the better of the two orders costs $5/4$ on average, below $A=3/2$. A rule choosing between them would need information.
+
+A skipped bit stays irrelevant after further restrictions. Thus for the purpose of deciding relevance we can reveal all preceding values. Giving additional values for free can only reduce the number of other tests. In particular $C_{m,g}\le B_{m,g}$, and $B_{1,0}=B$.
+
+\lab{Theorem 2.} For $n\ge2$, $m\ge1$ and $0\le g\le n$, the maxima over nonconstant monotone DNF on at most $n$ bits satisfy, with absolute constants,
+\[
+  \max\frac{C_{m,g}}{A}
+  \ \asymp\ \max\frac{B_{m,g}}{A}
+  \ \asymp\ \max\!\left\{1,\frac{n}{d+\log_2 m+g}\right\}.
+\]
+Here $\asymp$ denotes equality of order up to constant factors. In particular, even $m=n^c$ orders for any fixed $c>0$ together with $O(\log n)$ exceptions leave the worst ratio of order $n/\log n$.
+
+\lab{Upper bound.} Put $k=\lfloor\log_2 m\rfloor$. Truncate an optimal tree at depth $k$ and complete the sequence of tests on each root-to-leaf path to a permutation. There are at most $2^k$ such paths, including those ending before depth $k$. An input of depth $D\le k+g$ uses the matching prefix and at most $g$ tests from the rest of its path. The union certifies the answer at cost at most $D$. On deeper inputs charge $n$. By Markov,
+\[
+ B_{m,g}\le A+n\Prb(D>k+g)\le A\left(1+\frac{n}{k+g+1}\right).
+\]
+Taking the better of this and the one-order bound at the start of Section~2 proves the upper estimate. It applies to arbitrary Boolean functions.
+\newpage
+\section{One formula against many orders}
+Write $r\ge16$, $1\le b\le 2^r$ for integers. Use $4r$ selector bits and $N=8rb$ payload bits arranged in $8r$ blocks of $b$. Identify inputs with the two sets $S,X$ of one positions. A row chooses one position in each block. Assign a row $F_a$ to each subset $a$ of selector positions. The formula accepts if
+\[
+ \exists a\subseteq S,\qquad |a|\ge 2r,\qquad |F_a\cap X|\ge 2r .
+\]
+The last condition expands as a disjunction over $2r$-subsets of a row. Thus the function is a nonconstant monotone DNF of width at most $6r$ and at most $2^{12r}$ terms.
+
+\lab{An exact plan.} Read the selectors. If $|S|<2r$, reject. Otherwise read just $F_S$ and accept if it passes. On failure inspect everything remaining. For any fixed row, with $Z$ the number of its zeros, $\E 2^Z=(3/2)^{8r}$. Its failure probability is at most $(3/2)^{8r}/2^{6r}\le 2^{-r}$. Hence for every design the expected cost is at most $12r+N2^{-r}\le20r$.
+
+\lab{Choosing the rows.} Put $K=2^{16}$. There is a design for which every payload set $Q$ of size at most $N/K$ meets at least $r$ entries in at most $N$ rows, counted by label. Indeed choose all entries independently and uniformly within their blocks. If $q_i$ is the fraction of block $i$ in $Q$, a random row satisfies
+\[
+ \E K^{|F_a\cap Q|}=\prod_{i=1}^{8r}(1+(K-1)q_i)
+ \le (1+(K-1)/K)^{8r}\le 2^{8r}.
+\]
+Markov gives probability at most $2^{-8r}$ of $r$ hits. A union bound over $Q$ and sets of $N$ labels gives at most $2^N(2^{4r})^N 2^{-8rN}<1$. Fix a good design.
+
+\lab{After choosing the orders.} Suppose $4mN\le 2^{2r}$. For any menu, expose the first $t=\lfloor N/K\rfloor$ payload positions of each order and call these sets $Q_j$. At most $mN$ labels have $r$ hits in some $Q_j$. Each label of size at least $2r$ is active with probability at most $2^{-2r}$. Thus with probability at least $1/4$ we have $|S|\ge 2r$ and every active row meets every $Q_j$ in fewer than $r$ positions. We used $\Prb(|S|\ge2r)\ge1/2$.
+
+For such selectors, the row $F_S$ passes on at least half the payloads. Even with all selectors free, no $Q_j$ together with at most $r$ additional tests can then certify acceptance. Setting all unobserved payloads to zero rules out every row. If extra tests are omitted during the scan, after $c$ paid payload tests all of the original first $c$ positions are known and at most $r$ observed positions lie outside them. The average paid prefix therefore exceeds $N/(8K)$, even granting those extras for free.
+
+\lab{Single-order specialization.} Take $b=2^r$ and $m=1$. The budget condition reduces to $32r\le2^r$ for $r\ge16$. Thus $B/A\ge 2^r/(20K)$ on $4r+8r2^r$ variables. This already gives order $n/\log n$ along this sequence. Successive sizes have bounded ratio, so padding by unused variables suffices between sizes.
+\newpage
+\section{Keeping a test relevant}
+A long prefix alone says little about skipping. For example, consecutive disjoint blocks after the selectors in Section~4 already allow the adaptive cost bound when irrelevant tests are free. We add alternatives that rarely succeed but keep many tests relevant.
+
+Take $r,b$ divisible by $16$, $N\ge K$, and the design from Section~7. Partition the payload into $b$ groups of $8r$ bits, each meeting every row in at most $r/2$ places. To do this, divide the $8r$ blocks into $16$ equal classes and the $b$ columns into sets of $16$. Take their Cartesian products. In addition to the old acceptance rule, accept if
+\[
+ |S|\ge2r\quad\text{and some group contains at least }7r\text{ ones}.
+\]
+The expanded DNF has width at most $9r$ and at most $2^{12r}(1+b)\le2^{14r}$ terms. The same adaptive plan works, with full evaluation of the new formula on deferral. A given group passes with probability at most $(3/2)^{8r}/2^{7r}\le2^{-2r}$ by the moment estimate applied to ones. With probability at least $3/4$ no group passes.
+
+\lab{A witness for each early test.} Give all selectors for free. Take selectors satisfying the simultaneous conclusion of Section~7 and a payload with no passing group. These events are independent. Fix any menu entry $j$ and any exceptional set $E$ of at most $r/2$ payload positions. During the first $t$ payload positions, let $U$ consist of $E$ and the preceding payload positions. Consider a fresh bit $x$ of group $G$ with $|G\cap U|<r$.
+
+Complete $G$ to exactly $7r-1$ ones with $x=0$. There is room even if all observed bits in $G$ are zero. Outside $G$, set unobserved bits to zero. No other group passes. All ones lie in $Q_j\cup E\cup G$, meeting each active row in fewer than $r+r/2+r/2=2r$ places. The function is false. Changing only $x$ now makes it true. This proves relevance whatever the actual value of $x$.
+
+In a group with $q$ positions in the prefix, at least $\min(q,r)\ge q/8$ positions of the group must be charged, including exceptions even if they lie outside the prefix. Indeed, until $r$ positions in the group have been accounted for, every fresh one is relevant. Summing gives cost at least $t/8$, simultaneously for all choices. Since $t\ge N/(2K)$ and the joint event has probability at least $1/8$, the expected cost is at least $N/(128K)$.
+
+\lab{Fitting the budget.} Round $\max\{16,d,\tfrac12\log_2(4mn),2g\}$ up to a multiple $r$ of $16$. If $n\ge8192r$, take $b=16\lfloor(n-4r)/(128r)\rfloor$. Then $n/2\le N\le n-4r$, $N\ge K$, $b\le 2^r$ and $4mN\le2^{2r}$. Hence $C_{m,g}/A=\Omega(n/r)$, and the same lower bound holds for $B_{m,g}/A$. Otherwise the target is bounded by an absolute constant and one required bit gives ratio one. This proves Theorem~2.\hfill$\square$
+\newpage
+\section{When can the evaluator commit to an order?}
+The preceding benchmark lets an oracle choose among orders. It gives a sharp result for a procedure which must choose using only what it has learned.
+
+\lab{Corollary (initial adaptive tests).} Allow up to $k$ adaptive tests, then choose a permutation of the remaining bits using the answers so far. The evaluator may stop when the answer is forced. With either convention on skipping, the largest ratio of the optimum expected cost to $A$ on monotone DNF on at most $n\ge 2$ variables is
+\[
+   \Theta\!\left(\max\!\left\{1,\frac{n}{\log_2 n+k}\right\}\right).
+\]
+For the upper bound, follow an optimal tree for $k$ tests, then use any order. This costs at most $A+nA/(k+1)$ in expectation. One can also use the single order of Section~2. For the lower bound, unfold any deterministic procedure to the point where it stops or commits. Prepend the tests along each path to its chosen order, completing the order arbitrarily after an early stop. This gives at most $2^k$ orders. On the actual path the corresponding order with skipping costs no more than the procedure. Apply Theorem~2 with $m=2^k$ and $g=0$. A random seed simply fixes such a procedure.
+
+Consequently a constant-factor guarantee over this class requires a linear allowance of adaptive tests. Here the allowance is a cap over all inputs. In particular, if $k=O(\log n)$ the lower construction still has polynomially many terms and width $O(\log n)$. No restriction on computation or storage is needed.
+
+\lab{Ordered decision diagrams.} For a fixed order, scanning with free skips visits exactly the tests in a reduced ordered binary decision diagram. At each residual function the first relevant variable has distinct cofactors. The other earlier variables have equal cofactors and disappear under reduction. Induction gives the assertion. With no size constraint, an adaptive tree can likewise be represented by a free diagram by omitting repeated queries and merging identical subtrees, and a free diagram can be unfolded into a tree. Thus even on polynomial-size monotone DNF the worst ratio between minimum average path lengths for ordered and free diagrams has order $n/\log n$. This says nothing about their numbers of nodes.
+
+\lab{Scope.} Greiner et al.~\cite{greiner} study linear strategies that skip unhelpful tests. Butler et al.~\cite{butler} study average path length. In the permutation rounds of Agarwal et al.~\cite{rounds}, later permutations can depend on earlier observations. Our corollary bounds the number of individual tests before commitment. Theorem~1 limits the number of terms, while Theorem~2 varies the freedom to choose orders. Neither gives the full joint dependence on all these parameters.
+\newpage
 \section{Finite cases and scope}
 The distinction between a permutation and a tree appears even in
 $f=(x_1\wedge x_2)\vee(x_3\wedge x_4)$. The tree can leave the first pair as soon as it finds a zero. If the first test is zero, the remaining conjunction costs $3/2$ on average. If it is one, the residual function is $x_2\vee(x_3\wedge x_4)$. Testing $x_2$ first costs $7/4$ in expectation, whereas starting with $x_3$ or $x_4$ costs $9/4$. Thus $A=1+(3/2+7/4)/2=21/8$.
 
 Every order pays for two tests. If these are a pair, the probability of continuing is $3/4$, and otherwise it is $3/4$ as well, since only two zeros decide the latter case. After three tests one pair has been seen and the other has one tested variable. The remaining test is needed exactly when the complete pair failed and the single observed variable was one. Thus $B=2+3/4+3/8=25/8$.
 
-As a check, the \href{https://github.com/OneMoreCupOfCoffee/monotone-dnf/releases/tag/v1}{supplement} enumerates every labelled monotone truth table through five variables. It minimizes over the first query of each restricted function for $A$, and over prefix sets for $B$. A separate enumeration of trees and orders gives the same costs. Constants count as tables but are excluded from ratios.
 \begin{center}
 \begin{tabular}{lrrrrr}
 \toprule
@@ -168,11 +247,21 @@ Maximum $B/A$ & 1 & 1 & 1 & $25/21$ & $53/43$\\
 \end{tabular}
 \end{center}
 
-\lab{Related models.} See \"Unl\"uyurt~\cite{review} for the broader sequential testing problem. Kane~\cite{kane} describes middle-layer monotone addressing and a random selector construction. Here the band of layers matters because a fixed order may stop early. The worst-case round comparisons of Li et al.~\cite{li} charge for a whole batch. Our proof also relies on charging irrelevant tests within a prefix. It gives no corresponding upper and lower characterization for orders that skip those tests. The estimates are asymptotic and give no practical crossover size.
+\lab{Checks and limits.} The \href{https://github.com/OneMoreCupOfCoffee/monotone-dnf/releases/tag/v2}{supplement} computes both costs for every labelled monotone truth table through five variables by two methods. It also checks both menu costs on every nonconstant monotone table through four variables for $m=1,2$ and $g=0,1$. For the example above $C_{1,0}=21/8$, whereas $B_{2,0}=41/16$. The latter can exploit knowledge of the input.
+
+Lean proves the finite separations in Sections~7--8, including the DNF expansions, exact adaptive plans and uniform lower bounds, and checks the tree cutoffs for $g=0$. The interpretation of these finite statements, parameter rounding and asymptotic conclusions are written arguments. Only selected estimates in Sections~2--4 are formalized. Theorem~1 is asymptotic and gives no practical crossover size.
+
+See also \"Unl\"uyurt~\cite{review} for sequential testing, Kane~\cite{kane} for monotone addressing and random selectors, and Li et al.~\cite{li} for worst-case bounds with whole batches charged.
 
 {\small
-\begin{thebibliography}{5}
+\begin{thebibliography}{8}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{rounds} A.~Agarwal, S.~Assadi and S.~Khanna.
+\href{https://arxiv.org/abs/1810.13351}{Stochastic submodular cover with limited adaptivity}. SODA 2019.
+\bibitem{butler} J.~T.~Butler, T.~Sasao and M.~Matsuura.
+\href{https://www.lsi-cad.com/sasao/Papers/files/IEEETC2005_butler.pdf}{Average path length of binary decision diagrams}. \emph{IEEE Trans.\ Computers} \textbf{54} (2005).
+\bibitem{greiner} R.~Greiner, R.~Hayward, M.~Jankowska and M.~Molloy.
+\href{https://www.cs.umd.edu/projects/reucaar/aotree.pdf}{Finding optimal satisficing strategies for and-or trees}. \emph{Artificial Intelligence} \textbf{170} (2006), Definition~16.
 \bibitem{hklw} L.~Hellerstein, D.~Kletenik, N.~Liu and R.~T.~Witter.
 \href{https://doi.org/10.1007/978-3-031-18367-6_10}{Adaptivity gaps for the stochastic Boolean function evaluation problem}. WAOA 2022, LNCS 13538, 190--210. Numbering follows the \href{https://arxiv.org/pdf/2208.03810\#page=11}{public manuscript}, Theorem~7 and Section~5.
 \bibitem{kane} D.~M.~Kane. \href{https://theoryofcomputing.org/articles/v009a017/v009a017.pdf}{A monotone function given by a low-depth decision tree that is not an approximate junta}. \emph{Theory of Computing} \textbf{9} (2013), 587--592.
@@ -180,6 +269,6 @@ Maximum $B/A$ & 1 & 1 & 1 & $25/21$ & $53/43$\\
 \bibitem{odonnell} R.~O'Donnell. \href{https://arxiv.org/pdf/2105.10386}{Analysis of Boolean Functions}. Revised online edition (2021), Chapter~9.
 \bibitem{review} T.~\"Unl\"uyurt. \href{https://doi.org/10.1016/j.dam.2025.07.039}{Sequential testing problem: A follow-up review}. \emph{Discrete Applied Mathematics} \textbf{377} (2025), 356--369.
 \end{thebibliography}
-\lab{Research and verification disclosure.} Nicholas Beauchamp directed the investigation. OpenAI Codex developed the proofs, text, code and Lean formalizations. Anthropic Claude reviewed the main proof and reported independent computations. Lean checks selected lemmas. The full theorem is a written argument. No human mathematical verification or priority determination is claimed.
+\lab{Contributions.} Nicholas Beauchamp directed the investigation. OpenAI Codex developed the proofs, text, code and formalizations. Anthropic Claude reviewed the original term-count argument and reported independent computations. No human mathematical verification or priority determination is claimed.
 }
 \end{document}

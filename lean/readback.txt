@@ -522,6 +522,512 @@ theorem RouteBand.fixed_order.{u_1 u_2 u_5} :
             (Nat.cast (steps x y)))))))))))) :=
   _
 
+theorem Address.supersets :
+  forall {α : Type 0} [inst._@.Payload.410989150._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.Payload.410989150._hygCtx._hyg.6 : Fintype α] (S : Finset α),
+  Eq
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (Finset.card S))
+      (Finset.card (Finset.filter (fun (X : Finset α) => LE.le S X) Finset.univ)))
+    (Fintype.card (Finset α)) :=
+  _
+
+theorem Address.zero_weight :
+  forall {α : Type 0} [inst._@.Payload.3668366364._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.Payload.3668366364._hygCtx._hyg.6 : Fintype α] (S : Finset α),
+  Eq
+    (Finset.sum Finset.univ
+      (fun (X : Finset α) => HPow.hPow (OfNat.ofNat 2) (Finset.card (SDiff.sdiff S X))))
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 3) (Finset.card S))
+      (HPow.hPow (OfNat.ofNat 2) (Finset.card (Compl.compl S)))) :=
+  _
+
+theorem Address.payload_tail (r b : Nat) (_hr : LE.le (OfNat.ofNat 16) r) (f : Address.Row r b) :
+  LE.le
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 2) r)
+      (Finset.card
+        (Finset.filter
+          (fun (X : Finset (Address.Bit r b)) => LT.lt (Address.hits f X) (HMul.hMul (OfNat.ofNat 2) r))
+          Finset.univ))) (Fintype.card (Finset (Address.Bit r b))) :=
+  _
+
+theorem Address.hits_mono :
+  forall {r b : Nat} (f : Address.Row r b) {U V : Finset (Address.Bit r b)},
+  LE.le U V → LE.le (Address.hits f U) (Address.hits f V) :=
+  _
+
+theorem Address.hits_card :
+  forall {r b : Nat} (f : Address.Row r b) (U : Finset (Address.Bit r b)),
+  LE.le (Address.hits f U) (Finset.card U) :=
+  _
+
+theorem Address.hits_union :
+  forall {r b : Nat} (f : Address.Row r b) (U V : Finset (Address.Bit r b)),
+  LE.le (Address.hits f (Union.union U V)) (HAdd.hAdd (Address.hits f U) (Address.hits f V)) :=
+  _
+
+theorem Address.charge :
+  forall {α β : Type 0} [inst._@.Charge.1189252390._hygCtx._hyg.10 : Fintype α]
+    [inst._@.Charge.1189252390._hygCtx._hyg.13 : Fintype β] (C : α → β → Nat) (S : Finset α)
+    (P : α → Finset β) (N D : Nat),
+  LE.le (Fintype.card α) (HMul.hMul (OfNat.ofNat 4) (Finset.card S)) → (forall (a : α),
+    Membership.mem S a → LE.le (Fintype.card β) (HMul.hMul (OfNat.ofNat 2) (Finset.card (P a)))) →
+  (forall (a : α),
+    Membership.mem S a → (forall (x : β),
+    Membership.mem (P a) x → LE.le N (HMul.hMul D (C a x)))) →
+  LE.le (HMul.hMul N (HMul.hMul (Fintype.card α) (Fintype.card β)))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 8) D)
+      (Finset.sum Finset.univ (fun (a : α) => Finset.sum Finset.univ (fun (x : β) => C a x)))) :=
+  _
+
+theorem Address.clean_count :
+  forall {r b m : Nat} (F : Address.Design r b) (Q : Fin m → Finset (Address.Bit r b)),
+  Address.Good F → (forall (j : Fin m),
+    LE.le (HMul.hMul (OfNat.ofNat 65536) (Finset.card (Q j)))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b)) →
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b))
+      (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) r)) →
+  LE.le (Fintype.card (Address.Addr r))
+    (HMul.hMul (OfNat.ofNat 4) (Finset.card (Finset.filter (Address.clean F Q) Finset.univ))) :=
+  _
+
+theorem Address.row_tail (r b : Nat) (hr : LE.le (OfNat.ofNat 16) r) (_hb : LE.le (OfNat.ofNat 1) b)
+  (Q : Finset (Address.Bit r b))
+  (hQ :
+    LE.le (HMul.hMul (OfNat.ofNat 65536) (Finset.card Q)) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b)) :
+  LE.le
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 8) r))
+      (Finset.card (Finset.filter (fun (f : Address.Row r b) => LE.le r (Address.hits f Q)) Finset.univ)))
+    (Fintype.card (Address.Row r b)) :=
+  _
+
+theorem Address.restriction_bound.{u_1 u_2} :
+  forall {α : Type u_1} {β : Type u_2} [inst._@.Design.882507516._hygCtx._hyg.5 : Fintype α]
+    [inst._@.Design.882507516._hygCtx._hyg.8 : DecidableEq α]
+    [inst._@.Design.882507516._hygCtx._hyg.11 : Fintype β]
+    [inst._@.Design.882507516._hygCtx._hyg.14 : DecidableEq β] (J : Finset α) (B : Finset β) (b : Nat),
+  LE.le (HMul.hMul b (Finset.card B)) (Fintype.card β) → LE.le
+    (HMul.hMul (HPow.hPow b (Finset.card J))
+      (Finset.card
+        (Finset.filter
+          (fun (f : α → β) => forall (a : α), Membership.mem J a → Membership.mem B (f a))
+          Finset.univ))) (Fintype.card (α → β)) :=
+  _
+
+theorem Address.avoid_many.{u_1 u_2 u_3} :
+  forall {α : Type u_1} {β : Type u_2} {γ : Type u_3}
+    [inst._@.Design.2229986882._hygCtx._hyg.5 : Fintype α]
+    [inst._@.Design.2229986882._hygCtx._hyg.8 : DecidableEq α]
+    [inst._@.Design.2229986882._hygCtx._hyg.11 : Fintype β]
+    [inst._@.Design.2229986882._hygCtx._hyg.14 : DecidableEq β]
+    [inst._@.Design.2229986882._hygCtx._hyg.17 : Nonempty β] (S : Finset γ) (B : γ → Finset β)
+    (b k : Nat),
+  (forall (q : γ), Membership.mem S q → LE.le (HMul.hMul b (Finset.card (B q))) (Fintype.card β)) →
+  LT.lt (HMul.hMul (Finset.card S) (HPow.hPow (Fintype.card α) k)) (HPow.hPow b k) → Exists
+    (fun (f : α → β) =>
+    forall (q : γ),
+    Membership.mem S q → LT.lt
+      (Finset.card (Finset.filter (fun (a : α) => Membership.mem (B q) (f a)) Finset.univ)) k) :=
+  _
+
+theorem Address.design_exists (r b : Nat) (hr : LE.le (OfNat.ofNat 16) r) (hb : LE.le (OfNat.ofNat 1) b)
+  (tail :
+    (forall (Q : Finset (Address.Bit r b)),
+    LE.le (HMul.hMul (OfNat.ofNat 65536) (Finset.card Q)) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) →
+    LE.le
+      (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 8) r))
+        (Finset.card
+          (Finset.filter (fun (f : Address.Row r b) => LE.le r (Address.hits f Q)) Finset.univ)))
+      (Fintype.card (Address.Row r b)))) :
+  Exists (fun (F : Address.Design r b) => Address.Good F) :=
+  _
+
+theorem Address.expansion :
+  forall {r b : Nat} (F : Address.Design r b),
+  Exists
+    (fun (T : Finset (Prod (Address.Addr r) (Finset (Address.Bit r b)))) =>
+    And (LE.le (Finset.card T) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 12) r)))
+      (And
+        (forall (t : Prod (Address.Addr r) (Finset (Address.Bit r b))),
+        Membership.mem T t → LE.le (HAdd.hAdd (Finset.card (Prod.fst t)) (Finset.card (Prod.snd t)))
+          (HMul.hMul (OfNat.ofNat 6) r))
+        (forall (S : Address.Addr r) (X : Finset (Address.Bit r b)),
+        Iff (Address.accepts F S X)
+          (Exists
+            (fun (t : Prod (Address.Addr r) (Finset (Address.Bit r b))) =>
+            And (Membership.mem T t) (And (LE.le (Prod.fst t) S) (LE.le (Prod.snd t) X))))))) :=
+  _
+
+theorem Address.nonconstant :
+  forall {r b : Nat},
+  LE.le (OfNat.ofNat 16) r → (forall (F : Address.Design r b),
+  And (Address.accepts F Finset.univ Finset.univ)
+    (Not (Address.accepts F EmptyCollection.emptyCollection EmptyCollection.emptyCollection))) :=
+  _
+
+theorem Address.groups_exist (r b : Nat) (_hr : LE.le (OfNat.ofNat 16) r) (_hb : LE.le (OfNat.ofNat 16) b)
+  (dr : Dvd.dvd (OfNat.ofNat 16) r) (db : Dvd.dvd (OfNat.ofNat 16) b) :
+  Exists
+    (fun (G : Fin b → Finset (Address.Bit r b)) =>
+    And (forall (i : Fin b), Eq (Finset.card (G i)) (HMul.hMul (OfNat.ofNat 8) r))
+      (And (forall (i j : Fin b), Ne i j → Disjoint (G i) (G j))
+        (And (forall (x : Address.Bit r b), Exists (fun (i : Fin b) => Membership.mem (G i) x))
+          (forall (f : Address.Row r b) (i : Fin b),
+          LE.le (HMul.hMul (OfNat.ofNat 2) (Address.hits f (G i))) r)))) :=
+  _
+
+theorem Address.group_tail :
+  forall {r b : Nat} (G : Finset (Address.Bit r b)),
+  Eq (Finset.card G) (HMul.hMul (OfNat.ofNat 8) r) → LE.le
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) r))
+      (Finset.card
+        (Finset.filter
+          (fun (X : Finset (Address.Bit r b)) =>
+          LE.le (HMul.hMul (OfNat.ofNat 7) r) (Finset.card (Inter.inter G X))) Finset.univ)))
+    (Fintype.card (Finset (Address.Bit r b))) :=
+  _
+
+theorem Address.shield_tail (r b : Nat) (hr : LE.le (OfNat.ofNat 16) r)
+  (hb : LE.le b (HPow.hPow (OfNat.ofNat 2) r)) (G : Fin b → Finset (Address.Bit r b))
+  (hG : (forall (i : Fin b), Eq (Finset.card (G i)) (HMul.hMul (OfNat.ofNat 8) r))) :
+  LE.le
+    (HMul.hMul (OfNat.ofNat 4)
+      (Finset.card
+        (Finset.filter
+          (fun (X : Finset (Address.Bit r b)) =>
+          Exists
+            (fun (i : Fin b) => LE.le (HMul.hMul (OfNat.ofNat 7) r) (Finset.card (Inter.inter (G i) X))))
+          Finset.univ))) (Fintype.card (Finset (Address.Bit r b))) :=
+  _
+
+theorem Address.probe_hits :
+  forall {r b : Nat} (F : Address.Design r b) (S : Address.Addr r) (X : Finset (Address.Bit r b)),
+  Eq (Address.hits (F S) (Inter.inter X (Address.Plan.probe (Address.adaptivePlan F) S)))
+    (Address.hits (F S) X) :=
+  _
+
+theorem Address.adaptive_valid_of :
+  forall {r b : Nat} (F : Address.Design r b)
+    (f : Address.Addr r → Finset (Address.Bit r b) → Sort 0),
+  (forall (S : Address.Addr r) (X : Finset (Address.Bit r b)),
+    LT.lt (Finset.card S) (HMul.hMul (OfNat.ofNat 2) r) → Not (f S X)) →
+  (forall (S : Address.Addr r) (X : Finset (Address.Bit r b)),
+    LE.le (HMul.hMul (OfNat.ofNat 2) r) (Finset.card S) → LE.le (HMul.hMul (OfNat.ofNat 2) r)
+        (Address.hits (F S) X) →
+    f S X) →
+  Address.Plan.Valid (Address.adaptivePlan F) f :=
+  _
+
+theorem Address.adaptive_valid :
+  forall {r b : Nat} (F : Address.Design r b),
+  Address.Plan.Valid (Address.adaptivePlan F) (Address.accepts F) :=
+  _
+
+theorem Address.adaptive_pointwise :
+  forall {r b : Nat} (F : Address.Design r b) (S : Address.Addr r) (X : Finset (Address.Bit r b)),
+  LE.le (Address.adaptiveCost F S X)
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 12) r)
+      (ite (LT.lt (Address.hits (F S) X) (HMul.hMul (OfNat.ofNat 2) r))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) (OfNat.ofNat 0))) :=
+  _
+
+theorem Address.adaptive_bound (r b : Nat) (hr : LE.le (OfNat.ofNat 16) r)
+  (hb : LE.le b (HPow.hPow (OfNat.ofNat 2) r)) (F : Address.Design r b) :
+  LE.le (Address.total (Address.adaptiveCost F))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 20) r) (Address.mass r b)) :=
+  _
+
+theorem Address.required_length :
+  forall {r b m : Nat} (F : Address.Design r b) (o : Fin m → Nat → Address.Bit r b)
+    (C : Address.Addr r → Finset (Address.Bit r b) → Nat),
+  Address.certifies (Address.accepts F) o C → (forall (t : Nat) (S : Address.Addr r)
+    (X : Finset (Address.Bit r b)),
+  Address.clean F (fun (j : Fin m) => Address.front (o j) t) S → LE.le (HMul.hMul (OfNat.ofNat 2) r)
+      (Address.hits (F S) X) →
+  LT.lt t (C S X)) :=
+  _
+
+theorem Address.passing_half :
+  forall {r b : Nat},
+  LE.le (OfNat.ofNat 16) r → (forall (f : Address.Row r b),
+  LE.le (Fintype.card (Finset (Address.Bit r b)))
+    (HMul.hMul (OfNat.ofNat 2)
+      (Finset.card
+        (Finset.filter
+          (fun (X : Finset (Address.Bit r b)) => LE.le (HMul.hMul (OfNat.ofNat 2) r) (Address.hits f X))
+          Finset.univ)))) :=
+  _
+
+theorem Address.menu_bound :
+  forall {r b m : Nat} (F : Address.Design r b),
+  LE.le (OfNat.ofNat 16) r → Address.Good F → LE.le
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 4) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b))
+      (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) r)) →
+  (forall (o : Fin m → Nat → Address.Bit r b)
+    (C : Address.Addr r → Finset (Address.Bit r b) → Nat),
+  Address.certifies (Address.accepts F) o C → LE.le
+    (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) (Address.mass r b))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (OfNat.ofNat 65536)) (Address.total C))) :=
+  _
+
+theorem Address.pivot :
+  forall {r b m : Nat} {F : Address.Design r b} {G : Fin b → Finset (Address.Bit r b)}
+    {S : Address.Addr r} {X U E : Finset (Address.Bit r b)} {Q : Fin m → Finset (Address.Bit r b)},
+  LE.le (OfNat.ofNat 16) r → (forall (i : Fin b),
+    Eq (Finset.card (G i)) (HMul.hMul (OfNat.ofNat 8) r)) →
+  (forall (i j : Fin b), Ne i j → Disjoint (G i) (G j)) → (forall (f : Address.Row r b) (i : Fin b),
+    LE.le (HMul.hMul (OfNat.ofNat 2) (Address.hits f (G i))) r) →
+  Address.clean F Q S → (forall (i : Fin b),
+    LT.lt (Finset.card (Inter.inter (G i) X)) (HMul.hMul (OfNat.ofNat 7) r)) →
+  (forall (j : Fin m),
+  LE.le U (Union.union (Q j) E) → LE.le (HMul.hMul (OfNat.ofNat 2) (Finset.card E)) r → (forall (i :
+      Fin b),
+  LT.lt (Finset.card (Inter.inter (G i) U)) r → (forall (x : Address.Bit r b),
+  Membership.mem (G i) x → Not (Membership.mem U x) → Address.pivotal (Address.guarded F G) S X U
+    x))) :=
+  _
+
+theorem Address.early :
+  forall {r b : Nat} (G : Fin b → Finset (Address.Bit r b)),
+  (forall (i : Fin b), Eq (Finset.card (G i)) (HMul.hMul (OfNat.ofNat 8) r)) → (forall (i j : Fin b),
+    Ne i j → Disjoint (G i) (G j)) →
+  (forall (x : Address.Bit r b), Exists (fun (i : Fin b) => Membership.mem (G i) x)) → (forall (o :
+      Nat → Address.Bit r b) (t : Nat),
+  Set.InjOn o (SetLike.coe (Finset.range t)) → (forall (E : Finset (Address.Bit r b)),
+  LE.le (HMul.hMul (OfNat.ofNat 2) (Finset.card E)) r → (forall (paid : Finset Nat),
+  (forall (k : Nat),
+    LT.lt k t → Not (Membership.mem E (o k)) → (forall (i : Fin b),
+    Membership.mem (G i) (o k) → LT.lt
+        (Finset.card (Inter.inter (G i) (Union.union (Address.front o k) E))) r →
+    Membership.mem paid k)) →
+  LE.le t (HMul.hMul (OfNat.ofNat 8) (HAdd.hAdd (Finset.card E) (Finset.card paid)))))) :=
+  _
+
+theorem Address.guard_expansion :
+  forall {r b : Nat},
+  LE.le (OfNat.ofNat 16) r → LE.le b (HPow.hPow (OfNat.ofNat 2) r) → (forall (F : Address.Design r b)
+    (G : Fin b → Finset (Address.Bit r b)),
+  (forall (i : Fin b), Eq (Finset.card (G i)) (HMul.hMul (OfNat.ofNat 8) r)) → Exists
+    (fun (T : Finset (Prod (Address.Addr r) (Finset (Address.Bit r b)))) =>
+    And (LE.le (Finset.card T) (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 14) r)))
+      (And
+        (forall (t : Prod (Address.Addr r) (Finset (Address.Bit r b))),
+        Membership.mem T t → LE.le (HAdd.hAdd (Finset.card (Prod.fst t)) (Finset.card (Prod.snd t)))
+          (HMul.hMul (OfNat.ofNat 9) r))
+        (forall (S : Address.Addr r) (X : Finset (Address.Bit r b)),
+        Iff (Address.guarded F G S X)
+          (Exists
+            (fun (t : Prod (Address.Addr r) (Finset (Address.Bit r b))) =>
+            And (Membership.mem T t) (And (LE.le (Prod.fst t) S) (LE.le (Prod.snd t) X)))))))) :=
+  _
+
+theorem Address.guarded_nonconstant :
+  forall {r b : Nat},
+  LE.le (OfNat.ofNat 16) r → (forall (F : Address.Design r b) (G : Fin b → Finset (Address.Bit r b)),
+  And (Address.guarded F G Finset.univ Finset.univ)
+    (Not (Address.guarded F G EmptyCollection.emptyCollection EmptyCollection.emptyCollection))) :=
+  _
+
+theorem Address.guarded_valid :
+  forall {r b : Nat} (F : Address.Design r b) (G : Fin b → Finset (Address.Bit r b)),
+  Address.Plan.Valid (Address.adaptivePlan F) (Address.guarded F G) :=
+  _
+
+theorem Address.scan_bound :
+  forall {r b m : Nat} (F : Address.Design r b) (G : Fin b → Finset (Address.Bit r b)),
+  LE.le (OfNat.ofNat 16) r → LE.le b (HPow.hPow (OfNat.ofNat 2) r) → LE.le (OfNat.ofNat 65536)
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) →
+  Address.Good F → (forall (i : Fin b), Eq (Finset.card (G i)) (HMul.hMul (OfNat.ofNat 8) r)) →
+  (forall (i j : Fin b), Ne i j → Disjoint (G i) (G j)) → (forall (x : Address.Bit r b),
+    Exists (fun (i : Fin b) => Membership.mem (G i) x)) →
+  (forall (f : Address.Row r b) (i : Fin b),
+    LE.le (HMul.hMul (OfNat.ofNat 2) (Address.hits f (G i))) r) →
+  LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b))
+      (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) r)) →
+  (forall (o : Fin m → Nat → Address.Bit r b)
+    (C : Address.Addr r → Finset (Address.Bit r b) → Nat),
+  Address.scans (Address.guarded F G) o C → LE.le
+    (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) (Address.mass r b))
+    (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HMul.hMul (OfNat.ofNat 16) (OfNat.ofNat 65536)))
+      (Address.total C))) :=
+  _
+
+theorem Address.compare_totals :
+  forall {r b A C D : Nat},
+  LE.le (OfNat.ofNat 16) r → LE.le A (HMul.hMul (HMul.hMul (OfNat.ofNat 20) r) (Address.mass r b)) →
+  LE.le (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) (Address.mass r b))
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 8) D) C) →
+  LE.le (HMul.hMul b A) (HMul.hMul (HMul.hMul (OfNat.ofNat 20) D) C) :=
+  _
+
+theorem Address.paid_separation (r b : Nat) (hr : LE.le (OfNat.ofNat 16) r) (hb : LE.le (OfNat.ofNat 1) b)
+  (hcap : LE.le b (HPow.hPow (OfNat.ofNat 2) r)) :
+  Exists
+    (fun (f : Address.Addr r → Finset (Address.Bit r b) → Sort 0) =>
+    Exists
+      (fun (P : Address.Plan r b) =>
+      And
+        (Address.represented f (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 12) r))
+          (HMul.hMul (OfNat.ofNat 6) r))
+        (And (Address.Plan.Valid P f)
+          (And
+            (LE.le (Address.total (Address.Plan.cost P))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 20) r) (Address.mass r b)))
+            (forall (m : Nat),
+            LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b))
+                (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) r)) →
+            (forall (o : Fin m → Nat → Address.Bit r b)
+              (C : Address.Addr r → Finset (Address.Bit r b) → Nat),
+            Address.certifies f o C → And
+              (LE.le (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) (Address.mass r b))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (OfNat.ofNat 65536)) (Address.total C)))
+              (LE.le (HMul.hMul b (Address.total (Address.Plan.cost P)))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 20) (OfNat.ofNat 65536)) (Address.total C))))))))) :=
+  _
+
+theorem Address.skipping_separation (r b : Nat) (hr : LE.le (OfNat.ofNat 16) r)
+  (hb : LE.le (OfNat.ofNat 16) b) (hcap : LE.le b (HPow.hPow (OfNat.ofNat 2) r))
+  (dr : Dvd.dvd (OfNat.ofNat 16) r) (db : Dvd.dvd (OfNat.ofNat 16) b)
+  (hn : LE.le (OfNat.ofNat 65536) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b)) :
+  Exists
+    (fun (f : Address.Addr r → Finset (Address.Bit r b) → Sort 0) =>
+    Exists
+      (fun (P : Address.Plan r b) =>
+      And
+        (Address.represented f (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 14) r))
+          (HMul.hMul (OfNat.ofNat 9) r))
+        (And (Address.Plan.Valid P f)
+          (And
+            (LE.le (Address.total (Address.Plan.cost P))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 20) r) (Address.mass r b)))
+            (forall (m : Nat),
+            LE.le (HMul.hMul (HMul.hMul (OfNat.ofNat 4) m) (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b))
+                (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 2) r)) →
+            (forall (o : Fin m → Nat → Address.Bit r b)
+              (C : Address.Addr r → Finset (Address.Bit r b) → Nat),
+            Address.scans f o C → And
+              (LE.le (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) b) (Address.mass r b))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (HMul.hMul (OfNat.ofNat 16) (OfNat.ofNat 65536)))
+                  (Address.total C)))
+              (LE.le (HMul.hMul b (Address.total (Address.Plan.cost P)))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 20) (HMul.hMul (OfNat.ofNat 16) (OfNat.ofNat 65536)))
+                  (Address.total C))))))))) :=
+  _
+
+theorem Address.scale (r : Nat) (hr : LE.le (OfNat.ofNat 16) r) :
+  LE.le (HMul.hMul (OfNat.ofNat 32) r) (HPow.hPow (OfNat.ofNat 2) r) :=
+  _
+
+theorem Address.single_order (r : Nat) (hr : LE.le (OfNat.ofNat 16) r) :
+  Exists
+    (fun (f : Address.Addr r → Finset (Address.Bit r (HPow.hPow (OfNat.ofNat 2) r)) → Sort 0) =>
+    Exists
+      (fun (P : Address.Plan r (HPow.hPow (OfNat.ofNat 2) r)) =>
+      And
+        (Address.represented f (HPow.hPow (OfNat.ofNat 2) (HMul.hMul (OfNat.ofNat 12) r))
+          (HMul.hMul (OfNat.ofNat 6) r))
+        (And (Address.Plan.Valid P f)
+          (And
+            (LE.le (Address.total (Address.Plan.cost P))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 20) r) (Address.mass r (HPow.hPow (OfNat.ofNat 2) r))))
+            (forall (o : Nat → Address.Bit r (HPow.hPow (OfNat.ofNat 2) r))
+              (C : Address.Addr r → Finset (Address.Bit r (HPow.hPow (OfNat.ofNat 2) r)) → Nat),
+            Address.certifies f
+                (fun (x._@.Mathlib.Analysis.Analytic.Basic.139429548._hygCtx._hyg.161 :
+                    Fin (OfNat.ofNat 1)) =>
+                o) C →
+            And
+              (LE.le
+                (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) r) (HPow.hPow (OfNat.ofNat 2) r))
+                  (Address.mass r (HPow.hPow (OfNat.ofNat 2) r)))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (OfNat.ofNat 65536)) (Address.total C)))
+              (LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) r) (Address.total (Address.Plan.cost P)))
+                (HMul.hMul (HMul.hMul (OfNat.ofNat 20) (OfNat.ofNat 65536)) (Address.total C)))))))) :=
+  _
+
+theorem Address.Cutoff.certify :
+  forall {α : Type 0} [inst._@.Cutoff.1541052955._hygCtx._hyg.3 : DecidableEq α]
+    (T : Address.Cutoff.Tree α) {X Y P : Finset α},
+  LE.le (Address.Cutoff.probes T X) P → (forall (a : α),
+    Membership.mem P a → Iff (Membership.mem X a) (Membership.mem Y a)) →
+  Eq (Address.Cutoff.eval T X) (Address.Cutoff.eval T Y) :=
+  _
+
+theorem Address.Cutoff.probes_card :
+  forall {α : Type 0} [inst._@.Cutoff.1558716645._hygCtx._hyg.3 : DecidableEq α]
+    (T : Address.Cutoff.Tree α) (X : Finset α),
+  LE.le (Finset.card (Address.Cutoff.probes T X)) (Address.Cutoff.depth T X) :=
+  _
+
+theorem Address.Cutoff.fixed_size :
+  forall {α : Type 0} [inst._@.Cutoff.2842520967._hygCtx._hyg.3 : DecidableEq α]
+    (T : Address.Cutoff.Tree α) (k : Nat),
+  LE.le (HAdd.hAdd (Finset.card (Address.Cutoff.fixedSet T k)) (OfNat.ofNat 1))
+    (HPow.hPow (OfNat.ofNat 2) k) :=
+  _
+
+theorem Address.Cutoff.fixed_covers :
+  forall {α : Type 0} [inst._@.Cutoff.3241399631._hygCtx._hyg.3 : DecidableEq α]
+    (T : Address.Cutoff.Tree α) (X : Finset α) (k : Nat),
+  LE.le (Address.Cutoff.depth T X) k → LE.le (Address.Cutoff.probes T X)
+    (Address.Cutoff.fixedSet T k) :=
+  _
+
+theorem Address.Cutoff.menu_size :
+  forall {α : Type 0} [inst._@.Cutoff.2807986067._hygCtx._hyg.3 : DecidableEq α]
+    (T : Address.Cutoff.Tree α) (k : Nat),
+  LE.le (Finset.card (Address.Cutoff.menu T k)) (HPow.hPow (OfNat.ofNat 2) k) :=
+  _
+
+theorem Address.Cutoff.menu_nonempty :
+  forall {α : Type 0} [inst._@.Cutoff.2296615868._hygCtx._hyg.3 : DecidableEq α]
+    (T : Address.Cutoff.Tree α) (k : Nat),
+  Finset.Nonempty (Address.Cutoff.menu T k) :=
+  _
+
+theorem Address.Cutoff.menu_covers :
+  forall {α : Type 0} [inst._@.Cutoff.1371841940._hygCtx._hyg.3 : DecidableEq α]
+    (T : Address.Cutoff.Tree α) (X : Finset α) (k : Nat),
+  LE.le (Address.Cutoff.depth T X) k → And
+    (Membership.mem (Address.Cutoff.menu T k) (Address.Cutoff.probes T X))
+    (LE.le (Finset.card (Address.Cutoff.probes T X)) (Address.Cutoff.depth T X)) :=
+  _
+
+theorem Address.Cutoff.fixed_serves :
+  forall {α : Type 0} [inst._@.Cutoff.305859002._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.Cutoff.305859002._hygCtx._hyg.6 : Fintype α] (T : Address.Cutoff.Tree α) (k : Nat),
+  Address.Cutoff.serves T (Singleton.singleton (Address.Cutoff.fixedSet T k))
+    (Address.Cutoff.fixedCost T k) :=
+  _
+
+theorem Address.Cutoff.menu_serves :
+  forall {α : Type 0} [inst._@.Cutoff.2920462649._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.Cutoff.2920462649._hygCtx._hyg.6 : Fintype α] (T : Address.Cutoff.Tree α) (k : Nat),
+  Address.Cutoff.serves T (Address.Cutoff.menu T k) (Address.Cutoff.menuCost T k) :=
+  _
+
+theorem Address.Cutoff.fixed_bound :
+  forall {α : Type 0} [inst._@.Cutoff.2432161832._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.Cutoff.2432161832._hygCtx._hyg.6 : Fintype α] (T : Address.Cutoff.Tree α) (k : Nat),
+  LE.le (Finset.sum Finset.univ (fun (X : Finset α) => Address.Cutoff.fixedCost T k X))
+    (HAdd.hAdd (HMul.hMul (HPow.hPow (OfNat.ofNat 2) k) (Fintype.card (Finset α)))
+      (HMul.hMul (Fintype.card α) (Address.Cutoff.longCount T k))) :=
+  _
+
+theorem Address.Cutoff.menu_bound :
+  forall {α : Type 0} [inst._@.Cutoff.188011183._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.Cutoff.188011183._hygCtx._hyg.6 : Fintype α] (T : Address.Cutoff.Tree α) (k : Nat),
+  LE.le (Finset.sum Finset.univ (fun (X : Finset α) => Address.Cutoff.menuCost T k X))
+    (HAdd.hAdd (Finset.sum Finset.univ (fun (X : Finset α) => Address.Cutoff.depth T X))
+      (HMul.hMul (Fintype.card α) (Address.Cutoff.longCount T k))) :=
+  _
+
+theorem Address.Cutoff.long_bound :
+  forall {α : Type 0} [inst._@.Cutoff.3299408233._hygCtx._hyg.3 : DecidableEq α]
+    [inst._@.Cutoff.3299408233._hygCtx._hyg.6 : Fintype α] (T : Address.Cutoff.Tree α) (k : Nat),
+  LE.le (HMul.hMul (HAdd.hAdd k (OfNat.ofNat 1)) (Address.Cutoff.longCount T k))
+    (Finset.sum Finset.univ (fun (X : Finset α) => Address.Cutoff.depth T X)) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

@@ -15,7 +15,7 @@ if __name__ == "__main__":
         if sha256(item.read_bytes()).hexdigest() != expected:
             raise RuntimeError(f"Checksum mismatch for {name}")
     print(f"Verified {len(files)} release files.", flush=True)
-    for program in ("exact.py", "diagnostics.py", "lean/verify.py"):
+    for program in ("exact.py", "diagnostics.py", "menu.py", "lean/verify.py"):
         path = root / program
         subprocess.run([sys.executable, "-B", path.name], cwd=path.parent, check=True)
     print("Integrity and finite checks passed. Run Lean or Nanoda separately for proof checking.")

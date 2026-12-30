@@ -1,6 +1,6 @@
 Lean (version 4.34.0, x86_64-w64-windows-gnu, commit 293d5d0c0c3f3dded4688b3ccd6a33939ac5102b, Release)
 Mathlib 5ed2965256430c3649e86755f9576b54eca72435
-lean -DwarningAsError=true -o <temporary>/<module>.olean <module>.lean
+lean -j4 -DwarningAsError=true -o <temporary>/<module>.olean <module>.lean
 leanchecker -v <module>
 
 08cf28ef0a285cdb60ee6dd396624f78a047350e04353caa95ee729d8672475e  Packing.lean
@@ -37,3 +37,108 @@ ab832a66827f779b4fd36e8e762c5c5489844e9d45b98ee6fb1d8959374e1d01  Band.lean
 'RouteBand.finite_band' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RouteBand.fixed_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 replaying Band
+
+adf9b41d1162e70697f5a396de10bc1d7d630879e6b6d773580aa3036f0671f2  Common.lean
+replaying Common
+
+a9a2692bb62d3adfdb4e10d3368953219f4fce533639e02f48b09b20d0e97a92  Model.lean
+replaying Model
+
+97534a6933352e6d15bbc6f8431ffd0cdff10c04a95d5a0d9089d9717de977c4  Payload.lean
+'Address.supersets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.zero_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.payload_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Payload
+
+1cbf5104b33e8d42b8f9e5bff079e1e1d0059ea2711c01db4820676642eac42f  Charge.lean
+'Address.hits_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.hits_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.hits_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Charge
+
+a18ed89d86f0cb632bd26ac28510472181d1561b1f96c989fef0fc31ec629fcc  Selectors.lean
+'Address.clean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Selectors
+
+6b69f0201311633c48b7fa5ce61c8c1499321e456b295be10907c406800affae  Rows.lean
+'Address.row_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Rows
+
+cf10a448052992521473d6e1f91153ed52cceb36f6d916695bfc7f38881cae31  Design.lean
+'Address.restriction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.avoid_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.design_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Design
+
+ae77b4553b99a80bc0c282b1e7188480ee2a652ed89d5443e4f53094b125bed6  Expansion.lean
+'Address.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Expansion
+
+b37813f4537b6cbf9bdd92cf719e97d30cbb3b7797bb2ee014c9d771789c2a8f  Groups.lean
+'Address.groups_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Groups
+
+88cbc2313d92bcf9688909b1a8e555ca49636891304aa5710d6aef1ed4a4888d  ShieldTail.lean
+'Address.group_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.shield_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ShieldTail
+
+c01ae07e83b1ab2d06f40b894c3ed741ade0752cfbfac172bfb1f6ab0b39091d  Adaptive.lean
+'Address.probe_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.adaptive_valid_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.adaptive_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.adaptive_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.adaptive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Adaptive
+
+7497d817f50a4463551ec949acfe71a215e18be68700202957547526d53b0045  Paid.lean
+'Address.required_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.passing_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.menu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Paid
+
+1f4b9cd7dcc8c2e31bf25fe7955ac84206397958dbef7b9265822ad8d8bb31f1  Pivotal.lean
+'Address.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Pivotal
+
+4023f15e215a57f403481a0d14c22c9050f2510c57797fa6d2245bb48d3ff827  Early.lean
+'Address.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Early
+
+27bfe62df77acaa8e30c7e82e8fc427c5c045789c5b8eccb22a2249875fda838  GuardExpansion.lean
+'Address.guard_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.guarded_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GuardExpansion
+
+29481b04fc0fb8eefe100b4b0709372e5384d5627fc6862658e47f844ef35170  Skipping.lean
+'Address.guarded_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.scan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Skipping
+
+d80b5b26424201965dc9c473478aac59d94250696412d622f8684ddb7446966c  Separation.lean
+'Address.compare_totals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.paid_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.skipping_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Separation
+
+911d00f727e5659dab615e43d36347a10fef7bbf608bcc7927347949afa15618  Family.lean
+'Address.scale' depends on axioms: [propext, Quot.sound]
+'Address.single_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Family
+
+073d6a1ae4811366d9ef84ee619e0f54857edfa14d8ceeb934795168aa3235b8  Cutoff.lean
+'Address.Cutoff.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.probes_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.fixed_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.fixed_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.menu_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.menu_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.menu_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.fixed_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.menu_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.fixed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.menu_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Address.Cutoff.long_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Cutoff

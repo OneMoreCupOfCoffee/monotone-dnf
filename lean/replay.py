@@ -11,7 +11,7 @@ import tempfile
 from verify import HERE, MODULES, PERMITTED, check, portable, targets
 
 NAMES = [s for module in MODULES for s in targets(module)]
-CONTROL = 'RoutePacking.hit_bound'
+CONTROL = 'Address.single_order'
 
 
 def inspect(source):
@@ -40,7 +40,7 @@ def inspect(source):
     check(axioms <= PERMITTED, f'Unexpected axiom inventory {axioms}.')
     check(found == Counter(NAMES), 'Missing or duplicate theorem in the export.')
     check(damaged is not None, 'No target for the negative control.')
-    print('PASS  Export inventory contains all 26 targets. Axioms:', ', '.join(sorted(axioms)))
+    print('PASS  Export inventory contains all 74 targets. Axioms:', ', '.join(sorted(axioms)))
     return damaged
 
 

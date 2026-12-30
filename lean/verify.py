@@ -11,7 +11,11 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 LEAN = '4.34.0'
 MATHLIB = '5ed2965256430c3649e86755f9576b54eca72435'
-MODULES = ('Packing', 'Noise', 'Band')
+MODULES = (
+    'Packing', 'Noise', 'Band', 'Common', 'Model', 'Payload', 'Charge', 'Selectors',
+    'Rows', 'Design', 'Expansion', 'Groups', 'ShieldTail', 'Adaptive', 'Paid', 'Pivotal',
+    'Early', 'GuardExpansion', 'Skipping', 'Separation', 'Family', 'Cutoff',
+)
 PERMITTED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
@@ -46,8 +50,8 @@ def targets(module):
     source = (HERE / (module + '.lean')).read_text('utf-8')
     check(not re.search(r'\b(sorry|admit|axiom|native_decide)\b', source),
           'Unexpected token in ' + module)
-    names = re.findall(r'^#print axioms (\w+)$', source, re.M)
-    return ['Route' + module + '.' + name for name in names]
+    names = re.findall(r'^#print axioms ([\w.]+)$', source, re.M)
+    return [name if '.' in name else 'Route' + module + '.' + name for name in names]
 
 
 def audit(output, expected):
@@ -71,9 +75,9 @@ def portable():
         check(digest(HERE / filename) + '  ' + filename in log, 'Source differs from build record.')
         check('replaying ' + module in log, 'Missing replay line for ' + module)
         names.extend(targets(module))
-    check(len(names) == len(set(names)) == 26, 'Unexpected number of declarations.')
+    check(len(names) == len(set(names)) == 74, 'Unexpected number of declarations.')
     audit(log, names)
-    print('PASS  Three source hashes and 26 recorded axiom reports. No type checking in this step.')
+    print('PASS  22 source hashes and 74 recorded axiom reports. No type checking in this step.')
 
 
 def run(args, env):
@@ -111,7 +115,7 @@ def build(bin_dir, mathlib, exporter=None):
         for module in MODULES:
             source = module + '.lean'
             print(digest(HERE / source) + '  ' + source, flush=True)
-            output = run([lean, '-DwarningAsError=true', '-o',
+            output = run([lean, '-j4', '-DwarningAsError=true', '-o',
                           Path(temp) / (module + '.olean'), source], env)
             audit(output, targets(module))
             replay = run([checker, '-v', module], env)
@@ -124,7 +128,7 @@ def build(bin_dir, mathlib, exporter=None):
                 subprocess.run([exporter.resolve(), *MODULES, '--', *names],
                                env=env, cwd=HERE, stdout=out, check=True)
             print('Exported the new dependency closure to rebuilt.ndjson.')
-    print('PASS  Three fresh Lean builds and kernel replays.')
+    print('PASS  22 fresh Lean builds and kernel replays.')
 
 
 if __name__ == '__main__':
