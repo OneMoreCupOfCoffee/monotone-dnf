@@ -1,0 +1,531 @@
+theorem RoutePacking.hit_bound.{u_1 u_2 u_3} :
+  forall {K : Type u_1} [inst._@.Packing.3855620883._hygCtx._hyg.3 : Field K]
+    [inst._@.Packing.3855620883._hygCtx._hyg.6 : LinearOrder K]
+    [inst._@.Packing.3855620883._hygCtx._hyg.9 : IsStrictOrderedRing K] {α : Type u_2}
+    {«Ω» : Type u_3} [inst._@.Packing.3855620883._hygCtx._hyg.14 : DecidableEq α] (W : Finset «Ω»)
+    (w : «Ω» → K) (probe : «Ω» → Finset α),
+  (forall (a : «Ω»), Membership.mem W a → LE.le (OfNat.ofNat 0) (w a)) → (forall (U : Finset α)
+    (τ : K),
+  (forall (i : α),
+    Membership.mem U i → LE.le
+      (Finset.sum W (fun (a : «Ω») => ite (Membership.mem (probe a) i) (w a) (OfNat.ofNat 0))) τ) →
+  (forall (a : «Ω»),
+    Membership.mem W a → Exists
+      (fun (i : α) => And (Membership.mem U i) (Membership.mem (probe a) i))) →
+  LE.le (Finset.sum W (fun (i : «Ω») => w i)) (HMul.hMul (Nat.cast (Finset.card U)) τ)) :=
+  _
+
+theorem RoutePacking.false_hit.{u_2} :
+  forall {α : Type u_2} [inst._@.Packing.1374064634._hygCtx._hyg.14 : DecidableEq α]
+    (routes : Finset (Finset α)) (X H Y S R : Finset α),
+  LE.le X Y → (forall (Z : Finset α),
+    (forall (i : α),
+      Membership.mem (Union.union H S) i → Iff (Membership.mem Z i) (Membership.mem Y i)) →
+    Not (RoutePacking.wins routes Z)) →
+  Membership.mem routes R → (forall (i : α),
+    Membership.mem R i → Membership.mem H i → Membership.mem X i) →
+  Exists (fun (i : α) => And (Membership.mem (SDiff.sdiff R H) i) (Membership.mem S i)) :=
+  _
+
+theorem RoutePacking.false_bound.{u_1 u_2 u_3} :
+  forall {K : Type u_1} [inst._@.Packing.4081314247._hygCtx._hyg.3 : Field K]
+    [inst._@.Packing.4081314247._hygCtx._hyg.6 : LinearOrder K]
+    [inst._@.Packing.4081314247._hygCtx._hyg.9 : IsStrictOrderedRing K] {α : Type u_2}
+    {«Ω» : Type u_3} [inst._@.Packing.4081314247._hygCtx._hyg.14 : DecidableEq α]
+    (routes : Finset (Finset α)) (X H R : Finset α) (W : Finset «Ω») (w : «Ω» → K)
+    (probe Y : «Ω» → Finset α) (τ : K),
+  (forall (a : «Ω»), Membership.mem W a → LE.le (OfNat.ofNat 0) (w a)) → (forall (i : α),
+    Not (Membership.mem H i) → LE.le
+      (Finset.sum W (fun (a : «Ω») => ite (Membership.mem (probe a) i) (w a) (OfNat.ofNat 0))) τ) →
+  (forall (a : «Ω»), Membership.mem W a → LE.le X (Y a)) → (forall (a : «Ω»),
+    Membership.mem W a → (forall (Z : Finset α),
+    (forall (i : α),
+      Membership.mem (Union.union H (probe a)) i → Iff (Membership.mem Z i)
+        (Membership.mem (Y a) i)) →
+    Not (RoutePacking.wins routes Z))) →
+  Membership.mem routes R → (forall (i : α),
+    Membership.mem R i → Membership.mem H i → Membership.mem X i) →
+  LE.le (Finset.sum W (fun (a : «Ω») => w a))
+    (HMul.hMul (Nat.cast (Finset.card (SDiff.sdiff R H))) τ) :=
+  _
+
+theorem RoutePacking.term_count.{u_1 u_2 u_3 u_4} :
+  forall {K : Type u_1} [inst._@.Packing.2851853678._hygCtx._hyg.3 : Field K]
+    [inst._@.Packing.2851853678._hygCtx._hyg.6 : LinearOrder K]
+    [inst._@.Packing.2851853678._hygCtx._hyg.9 : IsStrictOrderedRing K] {α : Type u_2}
+    {«Ω» : Type u_3} [inst._@.Packing.2851853678._hygCtx._hyg.14 : DecidableEq α] {J : Type u_4}
+    [inst._@.Packing.2851853678._hygCtx._hyg.18 : DecidableEq J] (W : Finset «Ω») (w : «Ω» → K)
+    (probe : «Ω» → Finset α) (H : Finset α) (choose : «Ω» → J) (τ : K),
+  (forall (a : «Ω»), Membership.mem W a → LE.le (OfNat.ofNat 0) (w a)) → (forall (i : α),
+    Not (Membership.mem H i) → LE.le
+      (Finset.sum W (fun (a : «Ω») => ite (Membership.mem (probe a) i) (w a) (OfNat.ofNat 0))) τ) →
+  (forall (j : J),
+    Membership.mem (Finset.image choose W) j → Exists
+      (fun (i : α) =>
+      And (Not (Membership.mem H i))
+        (forall (a : «Ω»), Membership.mem W a → Eq (choose a) j → Membership.mem (probe a) i))) →
+  LE.le (Finset.sum W (fun (a : «Ω») => w a))
+    (HMul.hMul (Nat.cast (Finset.card (Finset.image choose W))) τ) :=
+  _
+
+theorem RoutePacking.true_terms.{u_1 u_2 u_3 u_4} :
+  forall {K : Type u_1} [inst._@.Packing.2423006642._hygCtx._hyg.3 : Field K]
+    [inst._@.Packing.2423006642._hygCtx._hyg.6 : LinearOrder K]
+    [inst._@.Packing.2423006642._hygCtx._hyg.9 : IsStrictOrderedRing K] {α : Type u_2}
+    {«Ω» : Type u_3} [inst._@.Packing.2423006642._hygCtx._hyg.14 : DecidableEq α] {J : Type u_4}
+    [inst._@.Packing.2423006642._hygCtx._hyg.18 : DecidableEq J] (routes : Finset (Finset α))
+    (X H : Finset α) (W : Finset «Ω») (w : «Ω» → K) (probe Y : «Ω» → Finset α)
+    (choose : «Ω» → J) (term : J → Finset α) (τ : K),
+  (forall (a : «Ω»), Membership.mem W a → LE.le (OfNat.ofNat 0) (w a)) → (forall (i : α),
+    Not (Membership.mem H i) → LE.le
+      (Finset.sum W (fun (a : «Ω») => ite (Membership.mem (probe a) i) (w a) (OfNat.ofNat 0))) τ) →
+  (forall (a : «Ω»), Membership.mem W a → LE.le (Y a) X) → (forall (a : «Ω»),
+    Membership.mem W a → Membership.mem routes (term (choose a))) →
+  (forall (a : «Ω»),
+    Membership.mem W a → LE.le (term (choose a)) (Inter.inter (Y a) (Union.union H (probe a)))) →
+  Not (RoutePacking.wins routes (Inter.inter X H)) → And
+    (LE.le (Finset.sum W (fun (a : «Ω») => w a))
+      (HMul.hMul (Nat.cast (Finset.card (Finset.image choose W))) τ))
+    (forall (j : J),
+    Membership.mem (Finset.image choose W) j → RoutePacking.wins routes (Inter.inter X (term j))) :=
+  _
+
+theorem RoutePacking.mixed_moment.{u_1 u_4 u_5} :
+  forall {K : Type u_1} [inst._@.Packing.3149217901._hygCtx._hyg.3 : Field K] {J : Type u_4}
+    [inst._@.Packing.3149217901._hygCtx._hyg.18 : DecidableEq J] {Sample : Type u_5}
+    (draws : Finset Sample) (q : Sample → K) (Q : Sample → Finset J) (P : Finset J) (p : K),
+  (forall (B : Finset J),
+    LE.le B P → Eq (Finset.sum draws (fun (a : Sample) => ite (LE.le B (Q a)) (q a) (OfNat.ofNat 0)))
+      (HPow.hPow p (Finset.card B))) →
+  (forall (S : Finset J),
+  LE.le S P → (forall (B : Finset J),
+  LE.le B P → Disjoint S B → Eq
+    (Finset.sum draws
+      (fun (a : Sample) => ite (And (LE.le B (Q a)) (Disjoint S (Q a))) (q a) (OfNat.ofNat 0)))
+    (HMul.hMul (HPow.hPow p (Finset.card B))
+      (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (Finset.card S))))) :=
+  _
+
+theorem RoutePacking.sample_failure.{u_1 u_2 u_4 u_5} :
+  forall {K : Type u_1} [inst._@.Packing.2462101881._hygCtx._hyg.3 : Field K]
+    [inst._@.Packing.2462101881._hygCtx._hyg.6 : LinearOrder K]
+    [inst._@.Packing.2462101881._hygCtx._hyg.9 : IsStrictOrderedRing K] {α : Type u_2}
+    [inst._@.Packing.2462101881._hygCtx._hyg.14 : DecidableEq α] {J : Type u_4}
+    [inst._@.Packing.2462101881._hygCtx._hyg.18 : DecidableEq J] {Sample : Type u_5}
+    (routes : Finset (Finset α)) (X H : Finset α) (term : J → Finset α) (P : Finset J),
+  (forall (j : J), Membership.mem P j → RoutePacking.wins routes (Inter.inter X (term j))) →
+  (forall (draws : Finset Sample) (q : Sample → K) (Q : Sample → Finset J) (p : K),
+  (forall (a : Sample), Membership.mem draws a → LE.le (OfNat.ofNat 0) (q a)) → (forall (B :
+        Finset J),
+    LE.le B P → Eq (Finset.sum draws (fun (a : Sample) => ite (LE.le B (Q a)) (q a) (OfNat.ofNat 0)))
+      (HPow.hPow p (Finset.card B))) →
+  (forall (F : Finset Sample),
+  LE.le F draws → (forall (a : Sample),
+    Membership.mem F a → Not
+      (RoutePacking.wins routes (Inter.inter X (Union.union H (Finset.biUnion (Q a) term))))) →
+  LE.le (Finset.sum F (fun (a : Sample) => q a))
+    (HPow.hPow (HSub.hSub (OfNat.ofNat 1) p) (Finset.card P)))) :=
+  _
+
+theorem RouteNoise.bit_variance :
+  forall {h : Real},
+  LE.le (OfNat.ofNat 0) h → (forall (a b : Real),
+  Eq
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HPow.hPow
+          (HAdd.hAdd (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) h)) a)
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) h) b)) (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+      (OfNat.ofNat 2))
+    (HAdd.hAdd
+      (HPow.hPow
+        (HAdd.hAdd (HMul.hMul (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) a)
+          (HMul.hMul (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) b)) (OfNat.ofNat 2))
+      (HMul.hMul
+        (HDiv.hDiv (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) h))
+          (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) h)))
+        (HSub.hSub
+          (HAdd.hAdd
+            (HMul.hMul (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h)
+              (HPow.hPow a (OfNat.ofNat 2)))
+            (HMul.hMul (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h)
+              (HPow.hPow b (OfNat.ofNat 2))))
+          (HPow.hPow
+            (HAdd.hAdd (HMul.hMul (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) a)
+              (HMul.hMul (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) b))
+            (OfNat.ofNat 2)))))) :=
+  _
+
+theorem RouteNoise.bit :
+  forall {h p a b : Real},
+  LE.le (OfNat.ofNat 0) h → LE.le h (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → Eq p
+      (HSub.hSub (OfNat.ofNat 2) h) →
+  LE.le (OfNat.ofNat 0) a → LE.le (OfNat.ofNat 0) b → LE.le
+    (HDiv.hDiv
+      (HAdd.hAdd
+        (HPow.hPow
+          (HAdd.hAdd (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HMul.hMul (OfNat.ofNat 2) h)) a)
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) h) b)) (OfNat.ofNat 2)) (HPow.hPow b (OfNat.ofNat 2)))
+      (OfNat.ofNat 2))
+    (HPow.hPow
+      (HAdd.hAdd (HMul.hMul (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) (HPow.hPow a p))
+        (HMul.hMul (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) (HPow.hPow b p)))
+      (HDiv.hDiv (OfNat.ofNat 2) p)) :=
+  _
+
+theorem RouteNoise.marginal (h : Real) (n : Nat) (f : RouteNoise.Bits n → Real) :
+  Eq (RouteNoise.mean (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n (RouteNoise.noise h n f))
+    (RouteNoise.mean (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) n f) :=
+  _
+
+theorem RouteNoise.tensor :
+  forall {h p : Real},
+  LE.le (OfNat.ofNat 0) h → LE.le h (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → Eq p
+      (HSub.hSub (OfNat.ofNat 2) h) →
+  (forall (n : Nat) (f : RouteNoise.Bits n → Real),
+  (forall (x : RouteNoise.Bits n), LE.le (OfNat.ofNat 0) (f x)) → LE.le
+    (RouteNoise.mean (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n
+      (fun (x : RouteNoise.Bits n) => HPow.hPow (RouteNoise.noise h n f x) (OfNat.ofNat 2)))
+    (HPow.hPow
+      (RouteNoise.mean (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) n
+        (fun (x : RouteNoise.Bits n) => HPow.hPow (f x) p)) (HDiv.hDiv (OfNat.ofNat 2) p))) :=
+  _
+
+theorem RouteNoise.tensor_down :
+  forall {h p : Real},
+  LE.le (OfNat.ofNat 0) h → LE.le h (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → Eq p
+      (HSub.hSub (OfNat.ofNat 2) h) →
+  (forall (n : Nat) (f : RouteNoise.Bits n → Real),
+  (forall (x : RouteNoise.Bits n), LE.le (OfNat.ofNat 0) (f x)) → LE.le
+    (RouteNoise.mean (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n
+      (fun (x : RouteNoise.Bits n) => HPow.hPow (RouteNoise.down h n f x) (OfNat.ofNat 2)))
+    (HPow.hPow
+      (RouteNoise.mean (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) n
+        (fun (x : RouteNoise.Bits n) => HPow.hPow (f x) p)) (HDiv.hDiv (OfNat.ofNat 2) p))) :=
+  _
+
+theorem RouteNoise.event :
+  forall {h : Real},
+  LE.le (OfNat.ofNat 0) h → LE.le h (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → (forall (n : Nat)
+    (e : RouteNoise.Bits n → Bool),
+  LE.le
+    (RouteNoise.mean (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n
+      (fun (x : RouteNoise.Bits n) =>
+      HPow.hPow (RouteNoise.noise h n (fun (y : RouteNoise.Bits n) => RouteNoise.ind (e y)) x)
+        (OfNat.ofNat 2)))
+    (HPow.hPow
+      (RouteNoise.mean (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) n
+        (fun (y : RouteNoise.Bits n) => RouteNoise.ind (e y)))
+      (HDiv.hDiv (OfNat.ofNat 2) (HSub.hSub (OfNat.ofNat 2) h)))) :=
+  _
+
+theorem RouteNoise.light.{u_1} :
+  forall {I : Type u_1} {n : Nat} (s : Finset I) (e : I → RouteNoise.Bits n → Bool) {h τ B T : Real},
+  LE.le (OfNat.ofNat 0) h → LE.le h (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → LT.lt
+      (OfNat.ofNat 0) τ →
+  LE.le (OfNat.ofNat 0) B → (forall (y : RouteNoise.Bits n),
+    LE.le (Finset.sum s (fun (i : I) => RouteNoise.ind (e i y))) T) →
+  (forall (i : I),
+    Membership.mem s i → LE.le
+      (RouteNoise.mean (HAdd.hAdd (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) n
+        (fun (y : RouteNoise.Bits n) => RouteNoise.ind (e i y))) B) →
+  LE.le
+    (RouteNoise.mean (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n
+      (RouteNoise.exceeds s
+        (fun (i : I) => RouteNoise.noise h n (fun (y : RouteNoise.Bits n) => RouteNoise.ind (e i y))) τ))
+    (HDiv.hDiv (HMul.hMul T (HPow.hPow B (HDiv.hDiv h (HSub.hSub (OfNat.ofNat 2) h))))
+      (HPow.hPow τ (OfNat.ofNat 2))) :=
+  _
+
+theorem RouteNoise.light_down.{u_1} :
+  forall {I : Type u_1} {n : Nat} (s : Finset I) (e : I → RouteNoise.Bits n → Bool) {h τ B T : Real},
+  LE.le (OfNat.ofNat 0) h → LE.le h (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 4)) → LT.lt
+      (OfNat.ofNat 0) τ →
+  LE.le (OfNat.ofNat 0) B → (forall (y : RouteNoise.Bits n),
+    LE.le (Finset.sum s (fun (i : I) => RouteNoise.ind (e i y))) T) →
+  (forall (i : I),
+    Membership.mem s i → LE.le
+      (RouteNoise.mean (HSub.hSub (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) h) n
+        (fun (y : RouteNoise.Bits n) => RouteNoise.ind (e i y))) B) →
+  LE.le
+    (RouteNoise.mean (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) n
+      (RouteNoise.exceeds s
+        (fun (i : I) => RouteNoise.down h n (fun (y : RouteNoise.Bits n) => RouteNoise.ind (e i y))) τ))
+    (HDiv.hDiv (HMul.hMul T (HPow.hPow B (HDiv.hDiv h (HSub.hSub (OfNat.ofNat 2) h))))
+      (HPow.hPow τ (OfNat.ofNat 2))) :=
+  _
+
+theorem RouteBand.exclude.{u_1 u_2 u_4} :
+  forall {J : Type u_1} {α : Type u_2} {Ξ : Type u_4}
+    [inst._@.Band.188092986._hygCtx._hyg.6 : DecidableEq J]
+    [inst._@.Band.188092986._hygCtx._hyg.9 : DecidableEq α] {Y : Finset Ξ} {p : Ξ → Real}
+    {X : Ξ → Finset α} {U : Finset α},
+  RouteBand.Fair Y p X U → (forall (L : Finset J) (D : J → Finset α),
+  Set.PairwiseDisjoint (SetLike.coe L) D → (forall (i : J), Membership.mem L i → LE.le (D i) U) →
+  (forall (S P : Finset J),
+  LE.le S L → LE.le P L → Disjoint S P → Eq
+    (Finset.sum Y
+      (fun (y : Ξ) =>
+      ite
+        (And (forall (i : J), Membership.mem S i → Not (LE.le (D i) (X y)))
+          (forall (i : J), Membership.mem P i → LE.le (D i) (X y))) (p y) (OfNat.ofNat 0)))
+    (HMul.hMul
+      (Finset.prod S
+        (fun (i : J) =>
+        HSub.hSub (OfNat.ofNat 1)
+          (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card (D i)))))
+      (Finset.prod P
+        (fun (i : J) => HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card (D i))))))) :=
+  _
+
+theorem RouteBand.pay_if_surviving.{u_1 u_2} :
+  forall {J : Type u_1} {α : Type u_2} [inst._@.Band.4092052676._hygCtx._hyg.9 : DecidableEq α]
+    {U Q : Finset α} {B : J → Finset α} {A : Finset J} {X : Finset α} {cost : Real},
+  LE.le X U → RouteBand.ExactPrefix U Q B A X cost → Not (RouteBand.wins B A X) → (forall {j : J},
+  Membership.mem A j → LE.le (B j) U → LE.le (Inter.inter (B j) Q) X → LE.le
+    (Nat.cast (Finset.card Q)) cost) :=
+  _
+
+theorem RouteBand.payload_cost.{u_1 u_2 u_4} :
+  forall {J : Type u_1} {α : Type u_2} {Ξ : Type u_4}
+    [inst._@.Band.3166560161._hygCtx._hyg.6 : DecidableEq J]
+    [inst._@.Band.3166560161._hygCtx._hyg.9 : DecidableEq α] {Y : Finset Ξ} {p : Ξ → Real}
+    {X : Ξ → Finset α} {U : Finset α},
+  RouteBand.Fair Y p X U → (forall (y : Ξ), Membership.mem Y y → LE.le (X y) U) → (forall (Q :
+      Finset α) (B : J → Finset α) (A S : Finset J),
+  LE.le S A → (forall (i : J), Membership.mem A i → LE.le (B i) U) → (forall {k : Nat},
+  (forall (i : J), Membership.mem A i → Eq (Finset.card (B i)) k) → Set.PairwiseDisjoint
+      (SetLike.coe S) (fun (i : J) => Inter.inter (B i) Q) →
+  (forall (i : J),
+    Membership.mem S i → LE.le (Finset.card (Inter.inter (B i) Q)) (HDiv.hDiv k (OfNat.ofNat 32))) →
+  (forall {μ : Real},
+  LE.le (HDiv.hDiv μ (OfNat.ofNat 4)) (Nat.cast (Finset.card S)) → LE.le (Nat.cast (Finset.card A))
+      (HMul.hMul (OfNat.ofNat 2) μ) →
+  (forall (cost : Ξ → Real),
+  (forall (y : Ξ), Membership.mem Y y → LE.le (OfNat.ofNat 0) (cost y)) → (forall (y : Ξ),
+    Membership.mem Y y → RouteBand.ExactPrefix U Q B A (X y) (cost y)) →
+  LE.le
+    (HMul.hMul (Nat.cast (Finset.card Q))
+      (HSub.hSub
+        (HSub.hSub (OfNat.ofNat 1)
+          (Real.exp
+            (HMul.hMul (Neg.neg (HDiv.hDiv μ (OfNat.ofNat 4)))
+              (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (HDiv.hDiv k (OfNat.ofNat 32))))))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) μ)
+          (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) k))))
+    (Finset.sum Y (fun (y : Ξ) => HMul.hMul (p y) (cost y))))))) :=
+  _
+
+theorem RouteBand.heavy_count.{u_1 u_2} :
+  forall {J : Type u_1} {α : Type u_2} [inst._@.Band.1846369537._hygCtx._hyg.9 : DecidableEq α]
+    (L : Finset J) (B : J → Finset α) (Q : Finset α),
+  Set.PairwiseDisjoint (SetLike.coe L) B → (forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → LE.le (HMul.hMul (OfNat.ofNat 1024) (Finset.card Q))
+      (HMul.hMul (Finset.card L) k) →
+  LE.le (HMul.hMul (OfNat.ofNat 32) (Finset.card (RouteBand.heavy L B Q k))) (Finset.card L)) :=
+  _
+
+theorem RouteBand.retain.{u_1 u_3} :
+  forall {J : Type u_1} {«Ω» : Type u_3} [inst._@.Band.3355693847._hygCtx._hyg.6 : DecidableEq J]
+    (W G : Finset «Ω») (w : «Ω» → Real) (A : «Ω» → Finset J) (L H : Finset J),
+  (forall (x : «Ω»), Membership.mem W x → LE.le (OfNat.ofNat 0) (w x)) → LE.le G W → LE.le H
+      L →
+  LE.le (HMul.hMul (OfNat.ofNat 32) (Finset.card H)) (Finset.card L) → (forall {q μ : Real},
+  LE.le (OfNat.ofNat 0) q → Eq μ (HMul.hMul (Nat.cast (Finset.card L)) q) → LT.lt (OfNat.ofNat 0)
+      μ →
+  (forall (i : J),
+    Membership.mem L i → Eq
+      (Finset.sum W (fun (x : «Ω») => ite (Membership.mem (A x) i) (w x) (OfNat.ofNat 0))) q) →
+  LE.le (HSub.hSub (Finset.sum G (fun (x : «Ω») => w x)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8)))
+    (Finset.sum
+      (Finset.filter
+        (fun (x : «Ω») =>
+        LE.le (Nat.cast (Finset.card (Inter.inter (A x) H))) (HDiv.hDiv μ (OfNat.ofNat 4))) G)
+      (fun (x : «Ω») => w x))) :=
+  _
+
+theorem RouteBand.layer.{u_1 u_2 u_3 u_4} :
+  forall {J : Type u_1} {α : Type u_2} {«Ω» : Type u_3} {Ξ : Type u_4}
+    [inst._@.Band.1720036347._hygCtx._hyg.6 : DecidableEq J]
+    [inst._@.Band.1720036347._hygCtx._hyg.9 : DecidableEq α] (W G : Finset «Ω») (w : «Ω» → Real)
+    (A : «Ω» → Finset J) (L : Finset J),
+  (forall (x : «Ω»), Membership.mem W x → LE.le (OfNat.ofNat 0) (w x)) → LE.le G W → (forall {q
+      μ :
+      Real},
+  LE.le (OfNat.ofNat 0) q → Eq μ (HMul.hMul (Nat.cast (Finset.card L)) q) → LT.lt (OfNat.ofNat 0)
+      μ →
+  (forall (i : J),
+    Membership.mem L i → Eq
+      (Finset.sum W (fun (x : «Ω») => ite (Membership.mem (A x) i) (w x) (OfNat.ofNat 0))) q) →
+  (forall (x : «Ω»), Membership.mem G x → LE.le (A x) L) → (forall (x : «Ω»),
+    Membership.mem G x → And (LE.le (HDiv.hDiv μ (OfNat.ofNat 2)) (Nat.cast (Finset.card (A x))))
+      (LE.le (Nat.cast (Finset.card (A x))) (HMul.hMul (OfNat.ofNat 2) μ))) →
+  (forall {Y : Finset Ξ} {p : Ξ → Real} {X : Ξ → Finset α} {U : Finset α},
+  RouteBand.Fair Y p X U → (forall (y : Ξ), Membership.mem Y y → LE.le (X y) U) → (forall (B :
+      J → Finset α),
+  (forall (i : J), Membership.mem L i → LE.le (B i) U) → Set.PairwiseDisjoint (SetLike.coe L) B →
+  (forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → (forall (i : J), Membership.mem L i → Eq (Finset.card (B i)) k) →
+  (forall (Q : Finset α),
+  LE.le (HMul.hMul (OfNat.ofNat 1024) (Finset.card Q)) (HMul.hMul (Finset.card L) k) → (forall (cost :
+      «Ω» → Ξ → Real),
+  (forall (x : «Ω»),
+    Membership.mem W x → (forall (y : Ξ),
+    Membership.mem Y y → LE.le (OfNat.ofNat 0) (cost x y))) →
+  (forall (x : «Ω»),
+    Membership.mem W x → (forall (y : Ξ),
+    Membership.mem Y y → RouteBand.ExactPrefix U Q B (A x) (X y) (cost x y))) →
+  LE.le
+    (HMul.hMul
+      (Max.max (OfNat.ofNat 0)
+        (HSub.hSub (Finset.sum G (fun (x : «Ω») => w x)) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))))
+      (Max.max (OfNat.ofNat 0)
+        (HMul.hMul (Nat.cast (Finset.card Q))
+          (HSub.hSub
+            (HSub.hSub (OfNat.ofNat 1)
+              (Real.exp
+                (HMul.hMul (Neg.neg (HDiv.hDiv μ (OfNat.ofNat 4)))
+                  (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))
+                    (HDiv.hDiv k (OfNat.ofNat 32))))))
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) μ)
+              (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) k))))))
+    (Finset.sum W
+      (fun (x : «Ω») =>
+      HMul.hMul (w x) (Finset.sum Y (fun (y : Ξ) => HMul.hMul (p y) (cost x y))))))))))) :=
+  _
+
+theorem RouteBand.fair_cube.{u_2} :
+  forall {α : Type u_2} [inst._@.Band.4206553962._hygCtx._hyg.9 : DecidableEq α] (U : Finset α),
+  RouteBand.Fair (Finset.powerset U)
+    (fun (x._@.Band.4206553962._hygCtx._hyg.20 : Finset α) =>
+    HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card U)) id U :=
+  _
+
+theorem RouteBand.activation.{u_1 u_5} :
+  forall {J : Type u_1} [inst._@.Band.206601324._hygCtx._hyg.6 : DecidableEq J] {β : Type u_5}
+    [inst._@.Band.206601324._hygCtx._hyg.13 : DecidableEq β] (V : Finset β) (L : Finset J)
+    (selectors : J → Finset β) {z a : Nat},
+  LE.le a z → LE.le z (Finset.card V) → (forall {i : J},
+  Membership.mem L i → LE.le (selectors i) V → Eq (Finset.card (selectors i)) a → Eq
+    (Finset.sum (Finset.powersetCard z V)
+      (fun (x : Finset β) =>
+      ite (Membership.mem (RouteBand.active L selectors x) i)
+        (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (Nat.choose (Finset.card V) z))) (OfNat.ofNat 0)))
+    (HDiv.hDiv (Nat.cast (Nat.choose z a)) (Nat.cast (Nat.choose (Finset.card V) a)))) :=
+  _
+
+theorem RouteBand.finite_layer.{u_1 u_2 u_5} :
+  forall {J : Type u_1} {α : Type u_2} [inst._@.Band.1091383213._hygCtx._hyg.6 : DecidableEq J]
+    [inst._@.Band.1091383213._hygCtx._hyg.9 : DecidableEq α] {β : Type u_5}
+    [inst._@.Band.1091383213._hygCtx._hyg.13 : DecidableEq β] (V : Finset β) (L : Finset J),
+  Finset.Nonempty L → (forall (selectors : J → Finset β) {a z : Nat},
+  (forall (i : J), Membership.mem L i → LE.le (selectors i) V) → (forall (i : J),
+    Membership.mem L i → Eq (Finset.card (selectors i)) a) →
+  LE.le a z → LE.le z (Finset.card V) → (forall (U : Finset α) (B : J → Finset α),
+  (forall (i : J), Membership.mem L i → LE.le (B i) U) → Set.PairwiseDisjoint (SetLike.coe L) B →
+  (forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → (forall (i : J), Membership.mem L i → Eq (Finset.card (B i)) k) →
+  (forall (Q : Finset α),
+  LE.le (HMul.hMul (OfNat.ofNat 1024) (Finset.card Q)) (HMul.hMul (Finset.card L) k) → (forall (cost :
+      Finset β → Finset α → Real),
+  (forall (x : Finset β),
+    LE.le x V → (forall (y : Finset α),
+    LE.le y U → LE.le (OfNat.ofNat 0) (cost x y))) →
+  (forall (x : Finset β),
+    LE.le x V → (forall (y : Finset α),
+    LE.le y U → RouteBand.ExactPrefix U Q B (RouteBand.active L selectors x) y (cost x y))) →
+  LE.le (RouteBand.layerFloor V L selectors a k z (Finset.card Q))
+    (Finset.sum (Finset.powersetCard z V)
+      (fun (x : Finset β) =>
+      HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (Nat.cast (Nat.choose (Finset.card V) z)))
+        (Finset.sum (Finset.powerset U)
+          (fun (y : Finset α) =>
+          HMul.hMul (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card U))
+            (cost x y)))))))))) :=
+  _
+
+theorem RouteBand.finite_band.{u_1 u_2 u_5} :
+  forall {J : Type u_1} {α : Type u_2} [inst._@.Band.3129327789._hygCtx._hyg.6 : DecidableEq J]
+    [inst._@.Band.3129327789._hygCtx._hyg.9 : DecidableEq α] {β : Type u_5}
+    [inst._@.Band.3129327789._hygCtx._hyg.13 : DecidableEq β] (V : Finset β) (L : Finset J),
+  Finset.Nonempty L → (forall (selectors : J → Finset β) {a : Nat},
+  (forall (i : J), Membership.mem L i → LE.le (selectors i) V) → (forall (i : J),
+    Membership.mem L i → Eq (Finset.card (selectors i)) a) →
+  (forall (Z : Finset Nat),
+  (forall (z : Nat), Membership.mem Z z → And (LE.le a z) (LE.le z (Finset.card V))) → (forall (U :
+      Finset α) (B : J → Finset α),
+  (forall (i : J), Membership.mem L i → LE.le (B i) U) → Set.PairwiseDisjoint (SetLike.coe L) B →
+  (forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → (forall (i : J), Membership.mem L i → Eq (Finset.card (B i)) k) →
+  (forall (Q : Finset α),
+  LE.le (HMul.hMul (OfNat.ofNat 1024) (Finset.card Q)) (HMul.hMul (Finset.card L) k) → (forall (cost :
+      Finset β → Finset α → Real),
+  (forall (x : Finset β),
+    LE.le x V → (forall (y : Finset α),
+    LE.le y U → LE.le (OfNat.ofNat 0) (cost x y))) →
+  (forall (x : Finset β),
+    LE.le x V → (forall (y : Finset α),
+    LE.le y U → RouteBand.ExactPrefix U Q B (RouteBand.active L selectors x) y (cost x y))) →
+  LE.le
+    (Finset.sum Z
+      (fun (z : Nat) =>
+      HMul.hMul
+        (HMul.hMul (Nat.cast (Nat.choose (Finset.card V) z))
+          (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card V)))
+        (RouteBand.layerFloor V L selectors a k z (Finset.card Q))))
+    (Finset.sum (Finset.powerset V)
+      (fun (x : Finset β) =>
+      HMul.hMul (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card V))
+        (Finset.sum (Finset.powerset U)
+          (fun (y : Finset α) =>
+          HMul.hMul (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card U))
+            (cost x y))))))))))) :=
+  _
+
+theorem RouteBand.fixed_order.{u_1 u_2 u_5} :
+  forall {J : Type u_1} {α : Type u_2} [inst._@.Band.3648816659._hygCtx._hyg.6 : DecidableEq J]
+    [inst._@.Band.3648816659._hygCtx._hyg.9 : DecidableEq α] {β : Type u_5}
+    [inst._@.Band.3648816659._hygCtx._hyg.13 : DecidableEq β] (V : Finset β) (L : Finset J),
+  Finset.Nonempty L → (forall (selectors : J → Finset β) {a : Nat},
+  (forall (i : J), Membership.mem L i → LE.le (selectors i) V) → (forall (i : J),
+    Membership.mem L i → Eq (Finset.card (selectors i)) a) →
+  (forall (Z : Finset Nat),
+  (forall (z : Nat), Membership.mem Z z → And (LE.le a z) (LE.le z (Finset.card V))) → (forall (U :
+      Finset α) (B : J → Finset α),
+  (forall (i : J), Membership.mem L i → LE.le (B i) U) → Set.PairwiseDisjoint (SetLike.coe L) B →
+  (forall {k : Nat},
+  LT.lt (OfNat.ofNat 0) k → (forall (i : J), Membership.mem L i → Eq (Finset.card (B i)) k) →
+  (forall (order : Nat → α) (s : Nat),
+  Set.InjOn order (SetLike.coe (Finset.range s)) → LE.le (HMul.hMul (OfNat.ofNat 1024) s)
+      (HMul.hMul (Finset.card L) k) →
+  (forall (steps : Finset β → Finset α → Nat),
+  (forall (x : Finset β),
+    LE.le x V → (forall (y : Finset α),
+    LE.le y U → (forall (y' : Finset α),
+    LE.le y' U → (forall (t : Nat),
+      LT.lt t (steps x y) → Iff (Membership.mem y' (order t)) (Membership.mem y (order t))) →
+    Iff (RouteBand.wins B (RouteBand.active L selectors x) y')
+      (RouteBand.wins B (RouteBand.active L selectors x) y)))) →
+  LE.le
+    (Finset.sum Z
+      (fun (z : Nat) =>
+      HMul.hMul
+        (HMul.hMul (Nat.cast (Nat.choose (Finset.card V) z))
+          (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card V)))
+        (RouteBand.layerFloor V L selectors a k z s)))
+    (Finset.sum (Finset.powerset V)
+      (fun (x : Finset β) =>
+      HMul.hMul (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card V))
+        (Finset.sum (Finset.powerset U)
+          (fun (y : Finset α) =>
+          HMul.hMul (HPow.hPow (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2)) (Finset.card U))
+            (Nat.cast (steps x y)))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

@@ -1,0 +1,49 @@
+{
+  "export_file_path": "proof.ndjson",
+  "nat_extension": true,
+  "string_extension": true,
+  "num_threads": 4,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "pp_declars": [
+    "RoutePacking.hit_bound",
+    "RoutePacking.false_hit",
+    "RoutePacking.false_bound",
+    "RoutePacking.term_count",
+    "RoutePacking.true_terms",
+    "RoutePacking.mixed_moment",
+    "RoutePacking.sample_failure",
+    "RouteNoise.bit_variance",
+    "RouteNoise.bit",
+    "RouteNoise.marginal",
+    "RouteNoise.tensor",
+    "RouteNoise.tensor_down",
+    "RouteNoise.event",
+    "RouteNoise.light",
+    "RouteNoise.light_down",
+    "RouteBand.exclude",
+    "RouteBand.pay_if_surviving",
+    "RouteBand.payload_cost",
+    "RouteBand.heavy_count",
+    "RouteBand.retain",
+    "RouteBand.layer",
+    "RouteBand.fair_cube",
+    "RouteBand.activation",
+    "RouteBand.finite_layer",
+    "RouteBand.finite_band",
+    "RouteBand.fixed_order"
+  ],
+  "pp_options": {
+    "proofs": false,
+    "width": 106
+  },
+  "pp_output_path": "readback.txt",
+  "pp_to_stdout": false,
+  "print_success_message": true,
+  "stack_size_bytes": 67108864,
+  "unpermitted_axiom_hard_error": true,
+  "use_stdin": false
+}

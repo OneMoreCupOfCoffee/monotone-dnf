@@ -1,0 +1,185 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,top=0.97in,bottom=0.94in,left=1in,right=1in,headheight=14pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,booktabs}
+\definecolor{ink}{HTML}{102E50}
+\definecolor{accent}{HTML}{175379}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,pdfauthor={Nicholas Beauchamp},pdftitle={The adaptivity gap for monotone DNF by term count}]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000\raggedbottom
+\makeatletter
+\def\ps@dossier{\def\@oddhead{\sffamily\footnotesize\color{ink}\textbf{BEAUCHAMP}\ \ / \ \ MONOTONE DNF\hfill PREPRINT\ \ \textbar\ \ 29 DEC 2026}%
+\def\@oddfoot{\sffamily\footnotesize\color{ink}Stochastic Boolean function evaluation\hfill \thepage}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.3ex plus -0.4ex minus -0.2ex}{0.7ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\pagestyle{dossier}
+\newcommand{\heading}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{2pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\gap}{\mathcal G}
+\begin{document}
+\heading{The adaptivity gap for monotone DNF by term count}
+{\large Nicholas Beauchamp}\hfill {\sffamily\small 29 December 2026}\par
+{\small\href{https://orcid.org/0009-0003-4940-3863}{ORCID 0009-0003-4940-3863}}\par\smallskip
+
+\textbf{Abstract.} We study exact evaluation of monotone DNF formulas on independent fair bits with unit test costs. A fixed order pays for every test up to the first decisive prefix. Let $d=\log_2 n$. Among formulas on at most $n$ variables with at most $M$ terms, where $M\ge n$, the maximum ratio of optimal fixed-order cost to optimal adaptive cost is of order $(n/d)\min\{1,(\ln d+\ln(M/n))/\sqrt d\}$. Thus a linear term budget gives a smaller gap than for general DNF. The full order $n/d$ is attained when $\ln(M/n)$ is at least a positive constant times $\sqrt d$. The linear-budget lower bound comes from the cost of certifying a negative answer.
+
+\section{The question and the answer}
+A monotone DNF is a disjunction of terms, each a conjunction of unnegated variables. Terms may overlap. We know the formula. Its variables are independent fair bits. Each test reveals one bit at unit cost. A strategy may stop when every completion gives the same answer. Write $A$ for the minimum expected cost of a decision tree and $B$ for that of a permutation. In the permutation model, even a test made irrelevant by earlier answers is charged if it precedes the stopping point. Randomization cannot improve either minimum, by averaging.
+
+Let $\gap(n,M)$ be the maximum of $B/A$ over nonconstant monotone DNFs on at most $n$ variables with at most $M$ terms. We count terms, irrespective of their widths. We can pad the variable set to $n$ and put unused variables last. Write $d=\log_2 n$ and use $\ln$ for natural logarithms.
+
+\lab{Theorem.} Uniformly for integers $M\ge n$ and sufficiently large $n$, with absolute implicit constants,
+\[
+  \gap(n,M)=\Theta\!\left(\frac n d\min\!\left\{1,\frac{\ln d+\ln(M/n)}{\sqrt d}\right\}\right).
+\]
+
+Hellerstein, Kletenik, Liu and Witter~\cite{hklw} give an $\Omega(n/d)$ example with negations and a linear number of terms. They ask in Section~5 of their public manuscript for a matching monotone lower bound. For fair bits and unit costs, the answer depends on whether one retains the linear term budget.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item With $M=\Theta(n)$ the gap has order $n\ln d/d^{3/2}$. Our lower example uses $o(n)$ terms.
+\item The gap has order $n/d$ precisely when $\ln(M/n)=\Omega(\sqrt d)$. In particular, $M=n^{1+\epsilon}$ suffices for any fixed $\epsilon>0$.
+\end{itemize}
+\lab{Proof outline.} For the upper bound we perturb the unseen bits in two directions. A short accepting transcript on the lower input, or a rejecting one on the upper input, gives a certificate on the original input. The lower bounds use a small group of variables to select which terms can still be true. In Section~4 the active terms are usually false on the layers of interest, but a fixed order struggles to rule them all out. In Section~5 the answer is usually true on those layers, but a fixed order struggles to exhibit even one true term.
+
+We charge only for tests. The strategies can perform arbitrary computations on the formula and the answers obtained. Section~6 gives a finite example, comparisons and the scope of the checks.
+\newpage
+\section{From an adaptive tree to one permutation}
+Fix an optimal tree which never repeats a query. Put $r=\lfloor d/4\rfloor$. First listing all variables that can occur in its first $r$ tests uses at most $2^r$ positions. The probability the tree continues is at most $A/r$. Appending the rest in any order gives $B\le 2^r+nA/r$. Since $A\ge1$, this proves the universal upper bound $O(n/d)$ even without monotonicity.
+
+Write $R=M/n$. It remains to consider $1\le R\le\exp(\sqrt d)$. Set
+\[
+ T=\lceil d^4\rceil,\qquad \delta=d^9/n,\qquad
+ \tau=1/(R d^8),\qquad h=200\ln(1/\tau)/d.
+\]
+For sufficiently large $n$, $0<h\le1/4$. We shall make a short list that resolves all but $O(hA/\sqrt d)$ of the inputs. The main device is a pair of perturbations used only in the proof. An accepting transcript from below and a rejecting transcript from above supply certificates on the original input.
+
+\lab{Keep the first answers.} Run the tree on a fair input $X$ for $r$ steps, or to termination if earlier. If it has stopped, set $Y^+=Y^-=X$. Otherwise, condition on the prefix $u$. The unseen bits are still independent and fair. On these bits alone, independently turn each zero to one with probability $2h$ to make $Y^+$, or each one to zero at the same rate to make $Y^-$. Then $Y^-\le X\le Y^+$, and the suffix inputs have independent biases $1/2\pm h$ toward one. The same tree sees the same prefix.
+
+For either sign, the relative entropy in nats from the fair conditional transcript to the tilted one is $-a_u\ln(1-4h^2)/2$, where $a_u$ is the expected remaining fair depth. Indeed, sum the log likelihood ratios at the visited nodes. Given each past, the next fresh bit contributes the same conditional expectation. Pinsker's inequality gives transcript total variation $O(h\sqrt{a_u})$. With $p_u$ the fair probability of a nonterminal prefix of length $r$, Cauchy--Schwarz gives
+\[
+ \sum_u p_u\sqrt{a_u}\le
+ (\Prb(\mathrm{depth}>r)\sum_u p_u a_u)^{1/2}\le A/\sqrt r.
+\]
+By monotonicity the probability of a changed verdict in this coupling is the absolute difference of the two acceptance probabilities, bounded by the transcript variation. After averaging over prefixes, the probability of depth above $T$ under the perturbed law is at most $A/T$ plus the same variation bound. Hence either tilted run fails to finish with the original answer by $T$ with probability $O(A/T+hA/\sqrt r)$.
+
+\lab{A one-bit estimate.} Here are details of the small-set estimate we need, in the spirit of product hypercontractivity~\cite{odonnell}. Let $Kf(x)=\E[f(Y)\mid X=x]$ for one unexposed bit and either sign, and $p=2-h$. The input norm of $f$ is taken under the biased law of $Y$, the output norm under the fair law of $X$. For nonnegative $f$,
+\begin{equation}\label{one}
+ \|Kf\|_2^2=b^2+\frac{1-2h}{1+2h}\operatorname{Var}(f)\le\|f\|_p^2,\qquad b=\E f(Y).
+\end{equation}
+The identity follows by subtracting the two conditional means. For the inequality assume $\|f\|_2=1$ by scaling, the zero case being immediate. Both atom masses are at least $1/4$, so $f\le2$ and $b\ge1/2$ by $f^2\le2f$. On $[0,2]$ the second derivative of $x^p$ is bounded below by $p(p-1)2^{p-2}$ in the interior. Taylor about $b$ with continuity at zero, then the supporting line of $s^{2/p}$ at $b^p$, give
+\[
+ \|f\|_p^2\ge b^2+(p-1)(b/2)^h\operatorname{Var}(f).
+\]
+The coefficient is at least $(1-h)4^{-h}\ge1-(1+\ln4)h\ge(1-2h)/(1+2h)$, since $1+\ln4\le4/(1+2h)$. \par\smallskip
+\lab{Products.} For two blocks first use the second block bound for each fixed first output. The resulting mixed norm $L^2_{X_1}(L^p_{Y_2})$ is bounded by $L^p_{Y_2}(L^2_{X_1})$ by Minkowski since $p\le2$. Use the first block bound and induct.
+
+\newpage
+\section{Sampling a decisive prefix}
+\lab{Frequently queried variables.} Let $H$ consist of the first $r$ levels' variables and every bit queried by time $T$ with unconditional probability greater than $\delta$ in either tilted run. These probabilities average over $X$ and the perturbation, so $H$ is fixed before any tests. Then
+$|H|\le2^r+2T/\delta$. Call the rest light. Fix a sign. Let $z_i(X)$ be the conditional probability, given the entire $X$, of reading light bit $i$ by time $T$ in this tilt. At any nonterminal prefix $u$, its tilted query probability $b_i$ given $u$ is at most $2^r\delta$ since $p_u=2^{-r}$. Apply~\eqref{one} on the unexposed coordinates to the indicator of this query. Then $\E[z_i^2\mid u]\le b_i^{2/p}$. Summing, using $\sum b_i\le T$ and averaging gives
+\[
+ \Prb(\exists i\notin H:\ z_i>\tau)\le
+ \tau^{-2}T(2^r\delta)^{h/(2-h)}=o(d^{-4}).
+\]
+Here $2/p-1=h/(2-h)$, so that $\sum_i b_i^{2/p}\le T(2^r\delta)^{h/(2-h)}$ for the light indices. Stopped prefixes contribute zero. For large $d$, $2^r\delta\le \exp(-d/3)$ and the power contributes at most $\tau^{200/6}$.
+
+\lab{Sampling terms and bits.} Outside a set of fair inputs of probability $O(A/T+hA/\sqrt r+d^{-4})$, both signs have all light marginals at most $\tau$ and each has conditional probability at least $1/2$ of finishing correctly by $T$. This follows by Markov's inequality for the two conditional failure probabilities. Fix such an $X$ when using these properties.
+
+Independently of $X$, include $H$, then include each listed term of width at most $d^2$ independently with probability $1/(R d^4)$, taking all its variables. Also include each bit independently with probability $d^{-2}$. List the union first, without repetition, then the rest. Its expected initial size is at most $|H|+2n/d^2$.
+
+\emph{True inputs.} Discard inputs with any true term longer than $d^2$, costing probability at most $M2^{-d^2}$. If $H$ does not certify truth, assign to each successful downward run one term it certified. Such a term exists by setting unseen bits to zero, and it is true on $X$. It contains a light bit. For each term choose one such bit. All runs assigned to the term read this bit, so their total conditional mass is at most $\tau$. Thus at least $1/(2\tau)$ distinct short terms are true. Independent sampling misses all of them with probability at most $\exp(-d^4/2)$, even if they overlap.
+
+\emph{False inputs.} Over $X$ and the random bit list, the chance that any term longer than $d^4$ escapes a sampled zero is at most $M\exp(-d^2/2)$. Indeed each position independently supplies a sampled zero with probability $1/(2d^2)$. If a term of width at most $d^4$ has no zero in $H$, every successful upward rejection must read a zero of this term. That bit is also zero in $X$, so it is light. The conditional mass of such runs is at most $d^4\tau<1/2$, a contradiction. Thus every short term is already ruled out by $H$. This is where we use the upward perturbation. A zero in its transcript must have been zero before perturbation.
+
+\lab{Finishing the estimate.} Both long-term error bounds are $o(d^{-4})$ since $\ln M=O(d)$. On unresolved inputs pay at most $n$ further tests. Averaging over the random list and then fixing a permutation of no greater expected cost gives
+\[
+ \frac BA \le O\!\left(\frac{n}{Ad^2}+\frac nT+\frac{nh}{\sqrt r}+\frac{n}{Ad^4}\right)
+ =O\!\left(\frac{n(\ln d+\ln R)}{d^{3/2}}\right).
+\]
+Here $A\ge1$, $r=\Theta(d)$ and $\ln(1/\tau)=\ln R+8\ln d$. Taking the better of this estimate and the universal $O(n/d)$ estimate proves the upper bound.
+
+\newpage
+\section{Selectors and the linear term budget}
+Let $N=2^D$ be the largest power of two with $N+8D\le n$, so $N=\Theta(n)$ and $D=d+O(1)$. Use $8D$ selector bits and at most $N$ other bits called payload. Each of $L$ labels has a set of $a$ selectors and a payload test. A label is active if all its selectors are one. We accept if some active label passes its test. We choose sets randomly to prove existence, then fix them before either strategy is optimized.
+
+\lab{A band of selector weights.} With $w$ selector ones, each fixed $a$-set has conditional activation probability
+$q(w)=\binom{w}{a}/\binom{8D}{a}$.
+For $N/(2D)\le L\le N2^{\sqrt D}$, choose the largest $a$ with $Lq(4D)\ge1$. For large $D$,
+\[
+ D/2\le a\le 1.1D,\qquad 1\le Lq(4D)\le4.
+\]
+Indeed each successive factor of $q(4D)$ as $a$ increases is at most $1/2$ and at least $2/5$ through $\lceil D/2\rceil$ factors. Consequently $L(2/5)^{\lceil D/2\rceil}>1$ for large $D$, whereas $L2^{-1.1D}<1$. The next factor exceeds $1/4$. Through the next $\sqrt D$ layers of $w$, the ratio $q(w)/q(w-1)=w/(w-a)$ lies between $1.1$ and $1.4$.
+
+Choose the $L$ selector sets independently and uniformly with replacement between labels. At fixed selector input the number active is binomial in this design. For an integer $k\to\infty$, $k\le\sqrt D$, consider the band $k/2\le w-4D\le k$. Its fair probability is $\Theta(k/\sqrt D)$, by Stirling's estimate at the centre and the consecutive binomial ratios (their product out to $\sqrt D$ is bounded below by a positive constant). Throughout the band the mean $\mu=Lq(w)$ satisfies
+\begin{equation}\label{band}
+ 1.1^{k/2}\le\mu\le4\cdot1.4^k .
+\end{equation}
+By the variance bound $\operatorname{Var}\le\mu$, for each input the count belongs to $[\mu/2,2\mu]$ except with probability at most $4/\mu$. Averaging over band inputs and applying Markov, with probability $1-o(1)$ the design has this property on a $1-o(1)$ fraction of the conditional band measure. In contrast, after fixing the design, any specified set of labels has expected active count exactly its size times $q(w)$ under random selector inputs of weight $w$. This second assertion needs no independence among the fixed selector sets.
+
+\lab{Disjoint blocks.} Set $k=\lfloor\log_2 D\rfloor$, $L=\lfloor N/k\rfloor$. Give each label a disjoint block of $k$ payload bits, all required. This gives $L$ terms. An adaptive tree reads the selectors and tries only active blocks, abandoning a block at its first zero and stopping at the first full success. Each fresh attempt costs less than two tests in expectation and succeeds with probability $2^{-k}$. Even without a cap on attempts, the total expectation is at most $8D+2^{k+1}=O(D)$.
+
+Fix a design with the band property and any permutation before seeing the input. Reveal the selector values for free and consider its first $s=\lfloor Lk/1024\rfloor$ payload positions $Q$. These can touch at least $k/32$ positions in at most $L/32$ blocks. At each band weight the mean number of active blocks so touched is at most $\mu/32$. By Markov, except on at most $1/8$ of this layer, at most $\mu/4$ such blocks are active. Combining with the band property, on a fraction of the band bounded below uniformly in the order there are at least $\mu/4$ active blocks with fewer than $k/32$ observed bits, and at most $2\mu$ active blocks in total.
+
+Conditional on such selectors, the lightly touched blocks have independent chances at least $2^{-k/32}$ of showing no zero in $Q$. The probabilities of no such survivor and of any actual success are bounded respectively by
+\[
+ \exp(-\mu 2^{-k/32}/4),\qquad 2\mu 2^{-k}.
+\]
+Both vanish by~\eqref{band}, since $\sqrt{1.1}>2^{1/32}$ and $1.4<2$. Thus with probability bounded away from zero on the band the answer is false but some term is still possible. Each permutation therefore pays at least $s$ on this unresolved event. Minimizing over permutations gives $B=\Omega(N k/\sqrt D)$. In particular the gap is $\Omega(n\ln d/d^{3/2})$.
+
+\newpage
+\section{Larger term budgets}
+Keep the selector construction of Section~4. Now let $k\le\sqrt D$ tend to infinity, put $L=N2^k$, and independently give each label a uniform $k$-subset of the $N$ payload bits. Require at least $t=\lceil k/4\rceil$ of them to be one. For each label and each $t$-subset of its payload, use the conjunction of the label's selectors with that subset. This is a monotone DNF with at most $L\binom{k}{t}\le N2^{2k}$ terms. Payloads of different labels may overlap.
+
+\lab{One design for all permutations.}
+
+Take an absolute $c>0$ so small that $2c^{1/4}\le2^{-5}$. A fixed set $Q$ of $\lfloor cN\rfloor$ payload positions meets a label in at least $t$ places with probability at most $2^k c^t\le2^{-5k}$ by sampling without replacement. Indeed, the chance that any specified $t$ sample positions all fall in $Q$ is at most $c^t$, and there are at most $2^k$ choices. The labels are independent in the design. With probability $1-o(1)$ every such $Q$ hits fewer than $J=\lceil N2^{k/2}\rceil$ labels this way, since the failure probability is at most
+\[
+ 2^N\binom LJ 2^{-5kJ}\le2^N(e\,2^{-9k/2})^J=o(1).
+\]
+Here we used $\binom LJ\le(eL/J)^J$ and took a union bound over all sets $Q$. This uniformity lets the permutation depend on the entire design. Fix both designs satisfying the simultaneous hit bound and the band property, then take $Q$ to be the first $\lfloor cN\rfloor$ payload positions of any such permutation.
+
+\lab{A true answer without a certificate.} At each band weight the probability that $Q$ hits even one active label is at most $Jq(w)\le 8(1.4/\sqrt2)^k=o(1)$. This uses only the first moment over a random selector input of that weight. Yet success occurs with probability $1-o(1)$ on the band. The band property gives at least one active label except on a vanishing fraction. Given such selectors, the first active label fails its test with probability $\exp(-\Omega(k))$ by the binomial tail bound, since its bits are fair. Giving all selectors for free, an unhit prefix cannot certify truth, by setting unseen payload bits to zero. The fair probability of the band is $\Theta(k/\sqrt D)$, so $B=\Omega(Nk/\sqrt D)$.
+
+\lab{Adaptive cost.} There exists a design with these properties and $A=O(D)$. Read the selectors, then check active labels in index order until success or exhaustion, charging $k$ per attempt even with overlaps. For the cost estimate average over the random payload sets. Condition on the selector sets and all bit values. Over the random payload design, the pass events for the active labels are then independent, even though the final, fixed formula can have overlaps. Except with probability $\exp(-\Omega(N))$ at least $2N/5$ payload bits are one. Then each attempt succeeds with probability bounded below by a constant by the hypergeometric variance bound (mean at least $2k/5$, variance at most $k$). A geometric sum bounds the average cost by $8D+O(k)+kL\exp(-\Omega(N))$. By Markov a constant fraction of designs have the required cost, while the other properties hold with probability tending to one.
+
+\lab{Choice of the budget.} For $\log_2(M/n)\ge 2\log_2 D$, take $k=\lfloor\min(\sqrt D,\frac12\log_2(M/n))\rfloor$. Then $N2^{2k}\le M$ and $k=\Theta(\min\{\sqrt d,\ln(M/n)+\ln d\})$. For smaller budgets the linear example has $k=\lfloor\log_2 D\rfloor$ and already gives the required order. In both cases $k$ grows at least logarithmically in $D$, so the error estimates tend to zero uniformly. Dividing $B=\Omega(Nk/\sqrt D)$ by $A=O(D)$ proves the theorem.\hfill$\square$\par\smallskip
+
+\lab{Counting literals.} The lower examples have width $O(\log n)$, so charging for literal occurrences multiplies the required budget by at most $O(\log n)$. Its logarithm changes by only $O(\ln d)$. Conversely a bound on occurrences also bounds the number of nonempty terms. The threshold for order $n/d$ therefore remains $n\exp(\Theta(\sqrt{\ln n}))$.
+
+\newpage
+\section{Finite cases and scope}
+The distinction between a permutation and a tree appears even in
+$f=(x_1\wedge x_2)\vee(x_3\wedge x_4)$. The tree can leave the first pair as soon as it finds a zero. If the first test is zero, the remaining conjunction costs $3/2$ on average. If it is one, the residual function is $x_2\vee(x_3\wedge x_4)$. Testing $x_2$ first costs $7/4$ in expectation, whereas starting with $x_3$ or $x_4$ costs $9/4$. Thus $A=1+(3/2+7/4)/2=21/8$.
+
+Every order pays for two tests. If these are a pair, the probability of continuing is $3/4$, and otherwise it is $3/4$ as well, since only two zeros decide the latter case. After three tests one pair has been seen and the other has one tested variable. The remaining test is needed exactly when the complete pair failed and the single observed variable was one. Thus $B=2+3/4+3/8=25/8$.
+
+As a check, the \href{https://github.com/OneMoreCupOfCoffee/monotone-dnf/releases/tag/v1}{supplement} enumerates every labelled monotone truth table through five variables. It minimizes over the first query of each restricted function for $A$, and over prefix sets for $B$. A separate enumeration of trees and orders gives the same costs. Constants count as tables but are excluded from ratios.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Variables & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Monotone tables & 3 & 6 & 20 & 168 & 7,581\\
+Maximum $B/A$ & 1 & 1 & 1 & $25/21$ & $53/43$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lab{Related models.} See \"Unl\"uyurt~\cite{review} for the broader sequential testing problem. Kane~\cite{kane} describes middle-layer monotone addressing and a random selector construction. Here the band of layers matters because a fixed order may stop early. The worst-case round comparisons of Li et al.~\cite{li} charge for a whole batch. Our proof also relies on charging irrelevant tests within a prefix. It gives no corresponding upper and lower characterization for orders that skip those tests. The estimates are asymptotic and give no practical crossover size.
+
+{\small
+\begin{thebibliography}{5}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{hklw} L.~Hellerstein, D.~Kletenik, N.~Liu and R.~T.~Witter.
+\href{https://doi.org/10.1007/978-3-031-18367-6_10}{Adaptivity gaps for the stochastic Boolean function evaluation problem}. WAOA 2022, LNCS 13538, 190--210. Numbering follows the \href{https://arxiv.org/pdf/2208.03810\#page=11}{public manuscript}, Theorem~7 and Section~5.
+\bibitem{kane} D.~M.~Kane. \href{https://theoryofcomputing.org/articles/v009a017/v009a017.pdf}{A monotone function given by a low-depth decision tree that is not an approximate junta}. \emph{Theory of Computing} \textbf{9} (2013), 587--592.
+\bibitem{li} R.~Li, H.~Fu, Q.~Shi and P.~Yao. \href{https://arxiv.org/pdf/2607.22799}{Sharp two-round adaptivity and round hierarchies for semantic regular expressions}. arXiv:2607.22799 (2026), Sections~4.1 and~8.3.
+\bibitem{odonnell} R.~O'Donnell. \href{https://arxiv.org/pdf/2105.10386}{Analysis of Boolean Functions}. Revised online edition (2021), Chapter~9.
+\bibitem{review} T.~\"Unl\"uyurt. \href{https://doi.org/10.1016/j.dam.2025.07.039}{Sequential testing problem: A follow-up review}. \emph{Discrete Applied Mathematics} \textbf{377} (2025), 356--369.
+\end{thebibliography}
+\lab{Research and verification disclosure.} Nicholas Beauchamp directed the investigation. OpenAI Codex developed the proofs, text, code and Lean formalizations. Anthropic Claude reviewed the main proof and reported independent computations. Lean checks selected lemmas. The full theorem is a written argument. No human mathematical verification or priority determination is claimed.
+}
+\end{document}

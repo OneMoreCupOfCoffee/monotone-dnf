@@ -1,0 +1,10 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+lean/rebuilt.ndjson
+lean/lake-manifest.json
